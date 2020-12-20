@@ -1,7 +1,7 @@
 [Desktop Entry]
 Name=Circle Jump
 Comment=An open source mobile game made with Godot.
-Exec=godot.ubports --main-pack circle_jump.pck
+Exec=godot --main-pack circle_jump.pck
 Icon=icon.png
 Terminal=false
 Type=Application

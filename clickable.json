@@ -2,7 +2,7 @@
   "clickable_minimum_required": "6.17.1",
   "kill": "circlejump",
   "builder": "custom",
-  "build": "wget https://gitlab.com/abmyii/ubports-godot/-/jobs/artifacts/v1.0/download?job=xenial_${ARCH}_click -O temp.zip && unzip temp.zip && mv godot.ubports.${ARCH} godot.ubports",
+  "build": "wget https://gitlab.com/abmyii/ubports-godot/-/jobs/artifacts/v1.0/download?job=xenial_${ARCH}_click -O temp.zip && unzip temp.zip && mv godot.ubports.${ARCH} godot",
   "build_dir": "${ROOT}",
   "dependencies_host": [
     "tree",
@@ -17,7 +17,7 @@
     "libfreetype6"
   ],
   "install_data": {
-    "${ROOT}/godot.ubports": "${INSTALL_DIR}",
+    "${ROOT}/godot": "${INSTALL_DIR}",
     "${ROOT}/click/*": "${INSTALL_DIR}",
     "${ROOT}/*.pck": "${INSTALL_DIR}"
   },
