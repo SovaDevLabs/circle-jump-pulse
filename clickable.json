@@ -15,6 +15,7 @@
     "libfreetype6"
   ],
   "install_data": {
+    "${ROOT}/click/*": "${INSTALL_DIR}",
     "${ROOT}/*.pck": "${INSTALL_DIR}"
   },
   "install_lib": [
