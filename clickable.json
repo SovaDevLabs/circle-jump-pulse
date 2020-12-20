@@ -8,6 +8,7 @@
     "wget"
   ],
   "dependencies_target": [
+    "libvpx3",
     "libsdl2-2.0-0",
     "libasound2",
     "libglib2.0-0",
