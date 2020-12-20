@@ -2,10 +2,11 @@
   "clickable_minimum_required": "6.17.1",
   "kill": "circlejump",
   "builder": "custom",
-  "build": "wget https://gitlab.com/abmyii/ubports-godot/-/jobs/artifacts/v1.0/download?job=xenial_${ARCH}_click -O temp.zip && unzip temp.zip && rm temp.zip",
+  "build": "wget https://gitlab.com/abmyii/ubports-godot/-/jobs/artifacts/v1.0/download?job=xenial_${ARCH}_click -O temp.zip && unzip temp.zip && ls -alh && tree ../../../..",
   "build_dir": "${ROOT}/build/${ARCH_TRIPLET}/app",
   "dependencies_host": [
-    "wget"
+    "wget",
+    "tree"
   ],
   "dependencies_target": [
     "libvpx3",
@@ -20,7 +21,7 @@
     "${ROOT}/*.pck": "${INSTALL_DIR}"
   },
   "install_lib": [
-    "/usr/lib/${ARCH_TRIPLET}/libvpx.so.3",
+    "/usr/lib/${ARCH_TRIPLET}/libvpx.so.3*",
     "/usr/lib/${ARCH_TRIPLET}/libsndio.so.6.1",
     "/usr/lib/${ARCH_TRIPLET}/libvorbis.so.0*",
     "/usr/lib/${ARCH_TRIPLET}/libSDL2-2.0.so*"
