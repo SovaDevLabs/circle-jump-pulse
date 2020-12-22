@@ -27,7 +27,7 @@ stages:
   artifacts:
     expire_in: '1 week'
     paths:
-      - '*.click'
+      - 'build/*.click'
 
 ###############################################################################
 # `build` stage: build clicks for `armhf`, `arm64` & `amd64`
