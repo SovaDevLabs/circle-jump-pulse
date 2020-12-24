@@ -104,5 +104,4 @@ func load_settings():
 		f.open(settings_file, File.READ)
 		enable_sound = f.get_var()
 		enable_music = f.get_var()
-		self.enable_ads = f.get_var()
 		f.close()
