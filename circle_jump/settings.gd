@@ -57,6 +57,30 @@ var interstitial_rate = 0.2
 	
 func _ready():
 	load_settings()
+#	if Engine.has_singleton("AdMob"):
+#		admob = Engine.get_singleton("AdMob")
+#		admob.initWithContentRating(real_ads, get_instance_id(), true, false, "G")
+#		admob.loadBanner(ad_banner_id, banner_top)
+#		admob.loadInterstitial(ad_interstitial_id)
+		
+#func show_ad_banner():
+#	if admob and enable_ads:
+#		admob.showBanner()
+#
+#func hide_ad_banner():
+#	if admob:
+#		admob.hideBanner()
+#
+#func show_ad_interstitial():
+#	if admob and enable_ads:
+#		if randf() < interstitial_rate:
+#			admob.showInterstitial()
+#		else:
+#			show_ad_banner()
+#
+#func _on_interstitial_close():
+#	if admob and enable_ads:
+#		show_ad_banner()
 		
 func set_enable_ads(value):
 	enable_ads = value
