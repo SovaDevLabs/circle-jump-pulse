@@ -5,7 +5,8 @@
   "build": "${ROOT}/build-ubports.sh",
   "build_dir": "${ROOT}/build",
   "dependencies_host": [
-    "wget"
+    "wget",
+    "libgles2"
   ],
   "dependencies_target": [
     "libvpx3",
