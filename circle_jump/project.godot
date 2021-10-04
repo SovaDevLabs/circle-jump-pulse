@@ -35,6 +35,7 @@ settings="*res://settings.gd"
 
 [debug]
 
+settings/fps/force_fps=60
 gdscript/warnings/unused_argument=false
 
 [display]
