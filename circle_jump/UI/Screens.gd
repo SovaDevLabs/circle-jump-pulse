@@ -70,11 +70,31 @@ func change_screen(new_screen):
 		yield(current_screen.tween, "tween_completed")
 
 func game_over(score, highscores):
+	var score_label = $GameOverScreen/MarginContainer/VBoxContainer/Score
 	var score_box = $GameOverScreen/MarginContainer/VBoxContainer/Scores
-	score_box.get_node("Score").text = "Score: %s" % score
-	var SA = [];
+	
+	for child in score_box.get_children():
+		score_box.remove_child(child)
+	
+	score_label.text = "Score: %s" % score
+	var index = 0
+	var highlighted = false
 	for highscore in highscores:
-		SA.append(str(highscore.name) + ": " + str(highscore.score))
-	SA = PoolStringArray(SA).join('\n')
-	score_box.get_node("Best").text = SA
+		if highscore:
+			var highscore_label = score_label.duplicate()
+			var font = highscore_label.get_font("font").duplicate()
+			
+			font.size = 30 - index
+			
+			highscore_label.add_font_override("font", font)
+			
+			if not highlighted and score == highscore.score:
+				highscore_label.add_color_override("font_color", Color(1,0,0,1))
+				highlighted = true
+			
+			highscore_label.text = str(highscore.name) + ": " + str(highscore.score)
+			score_box.add_child(highscore_label)
+			
+			index += 1
+
 	change_screen($GameOverScreen)
