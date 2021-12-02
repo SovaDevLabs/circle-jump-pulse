@@ -1,9 +1,9 @@
 extends Node
 
-var score_file = "user://highscore.save"
+var score_file = "user://highscores.save"
 var settings_file = "user://settings.save"
-var enable_sound = true
-var enable_music = true
+var enable_sound = false
+var enable_music = false
 
 var circles_per_level = 5
 

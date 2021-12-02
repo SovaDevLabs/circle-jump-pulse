@@ -69,11 +69,12 @@ func change_screen(new_screen):
 		current_screen.appear()
 		yield(current_screen.tween, "tween_completed")
 
-func game_over(score, highscore):
+func game_over(score, highscores):
 	var score_box = $GameOverScreen/MarginContainer/VBoxContainer/Scores
 	score_box.get_node("Score").text = "Score: %s" % score
-	score_box.get_node("Best").text = "Best: %s" % highscore
+	var SA = [];
+	for highscore in highscores:
+		SA.append(str(highscore.name) + ": " + str(highscore.score))
+	SA = PoolStringArray(SA).join('\n')
+	score_box.get_node("Best").text = SA
 	change_screen($GameOverScreen)
-	
-	
-	
