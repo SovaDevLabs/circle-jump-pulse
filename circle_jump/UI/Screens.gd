@@ -92,15 +92,14 @@ func game_over(score, highscores, new_highscore):
 				highscore_label.add_color_override("font_color", Color(1,0,0,1))
 				highlighted = true
 			
-			highscore_label.text = str(index+1) + '. ' + str(highscore.name) + ": " + str(highscore.score)
+			highscore_label.text = str(index+1, '. ', highscore.name, ": " , highscore.score)
 			score_box.add_child(highscore_label)
 			
 			index += 1
 
 	change_screen($GameOverScreen)
 
-
 func enter_name(score, highscores):
-	# CAPS and backspace buttons
-	# Use same name each time of launch
+	$EnterNameScreen.score = score
+	$EnterNameScreen.highscores = highscores
 	change_screen($EnterNameScreen)

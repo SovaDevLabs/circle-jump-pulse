@@ -86,8 +86,8 @@ func _on_Jumper_died():
 	get_tree().call_group("circles", "implode")
 	
 	if highscores.empty() or (score > highscores[-1].score):
-		highscores.append({'name': 'TEST', 'score': score})
-		save_score()
+		#highscores.append({'name': 'TEST', 'score': score})
+		#save_score()
 		$Screens.enter_name(score, highscores)
 	else:
 		$Screens.game_over(score, highscores, false)
@@ -113,7 +113,7 @@ func load_score():
 func save_score():
 	if len(highscores) >= 10:
 		highscores = highscores.slice(0, 9)
-		
+	
 	highscores.sort_custom(ScoreSorter, "sort")
 	var f = File.new()
 	f.open(settings.score_file, File.WRITE)
