@@ -1,7 +1,6 @@
 [gd_scene load_steps=6 format=2]
 
 [ext_resource path="res://UI/EnterNameScreen.gd" type="Script" id=1]
-[ext_resource path="res://assets/images/buttons/return.png" type="Texture" id=3]
 [ext_resource path="res://assets/fonts/Xolonium-Regular.ttf" type="DynamicFontData" id=4]
 
 [sub_resource type="DynamicFont" id=2]
@@ -10,6 +9,10 @@ font_data = ExtResource( 4 )
 
 [sub_resource type="DynamicFont" id=1]
 font_data = ExtResource( 4 )
+
+[sub_resource type="StreamTexture" id=3]
+resource_local_to_scene = true
+load_path = "res://.import/right.png-cbe42c47dd0c9e0a58bc05b17df497e7.stex"
 
 [node name="EnterNameScreen" type="CanvasLayer"]
 offset = Vector2( 500, 0 )
@@ -101,6 +104,6 @@ margin_bottom = 100.0
 margin_left = 170.0
 margin_right = 270.0
 margin_bottom = 100.0
-texture_normal = ExtResource( 3 )
+texture_normal = SubResource( 3 )
 
 [node name="Tween" type="Tween" parent="."]
