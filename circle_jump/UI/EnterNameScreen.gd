@@ -31,6 +31,10 @@ func _ready():
 	var row3 = $MarginContainer/VBoxContainer/Keys/row3
 	var row4 = $MarginContainer/VBoxContainer/Keys/row4
 	var nextButton = $MarginContainer/VBoxContainer/VBoxContainer2/CenterContainer/Next
+
+	var font = label.get_font("font").duplicate()
+	font.size = 15
+
 	for row in [
 			['123456789←', row1],
 			['abcdefghijklm', row2],
@@ -39,9 +43,6 @@ func _ready():
 		]:
 		for key in row[0]:
 			var button = ToolButton.new()
-			
-			var font = label.get_font("font").duplicate()
-			font.size = 15
 			
 			button.text = key.to_upper() if caps else key
 			button.add_font_override("font", font)

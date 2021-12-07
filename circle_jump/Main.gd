@@ -74,14 +74,14 @@ func _on_Jumper_captured(object):
 func set_score(value):
 	$HUD.update_score(score, value)
 	score = value
-	if (highscores.empty() or score > highscores[-1].score) and !new_highscore:
+	if (highscores.empty() or score > highscores[0].score) and !new_highscore:
 		$HUD.show_message("New\nRecord!")
 		new_highscore = true
 
 func _on_Jumper_died():
 	get_tree().call_group("circles", "implode")
 	
-	if highscores.empty() or (score > highscores[-1].score):
+	if highscores.empty() or score > highscores[0].score:
 		$Screens.enter_name()
 	else:
 		$Screens.game_over(null)

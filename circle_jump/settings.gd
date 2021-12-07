@@ -4,6 +4,9 @@ var score_file = "user://highscores.save"
 var settings_file = "user://settings.save"
 var enable_sound = false
 var enable_music = false
+var selected_theme = "NEON1"
+
+var theme
 
 var circles_per_level = 5
 
@@ -34,8 +37,6 @@ var color_schemes = {
 	}
 }
 
-var theme = color_schemes["NEON1"]
-
 static func rand_weighted(weights):
 	var sum = 0
 	for weight in weights:
@@ -54,34 +55,28 @@ var admob = null
 #var ad_interstitial_id = ""
 var enable_ads = true setget set_enable_ads
 var interstitial_rate = 0.2
+
+func change_theme(button):
+	selected_theme = button.text
+	save_settings()
 	
 func _ready():
 	load_settings()
-#	if Engine.has_singleton("AdMob"):
-#		admob = Engine.get_singleton("AdMob")
-#		admob.initWithContentRating(real_ads, get_instance_id(), true, false, "G")
-#		admob.loadBanner(ad_banner_id, banner_top)
-#		admob.loadInterstitial(ad_interstitial_id)
+	theme = color_schemes[selected_theme]
+
+	var container = $"/root/Main/Screens/SettingsScreen/MarginContainer/VBoxContainer/VBoxContainer"
+	var label = $"/root/Main/Screens/SettingsScreen/MarginContainer/VBoxContainer/VBoxContainer/Label2"
+	var font = label.get_font("font")
+
+	for scheme in color_schemes:
+		var button = ToolButton.new()
 		
-#func show_ad_banner():
-#	if admob and enable_ads:
-#		admob.showBanner()
-#
-#func hide_ad_banner():
-#	if admob:
-#		admob.hideBanner()
-#
-#func show_ad_interstitial():
-#	if admob and enable_ads:
-#		if randf() < interstitial_rate:
-#			admob.showInterstitial()
-#		else:
-#			show_ad_banner()
-#
-#func _on_interstitial_close():
-#	if admob and enable_ads:
-#		show_ad_banner()
+		button.text = scheme
+		button.add_font_override("font", font)
+		button.connect("pressed", self, "change_theme", [button])
 		
+		container.add_child(button)
+
 func set_enable_ads(value):
 	enable_ads = value
 	if enable_ads:
@@ -95,7 +90,7 @@ func save_settings():
 	f.open(settings_file, File.WRITE)
 	f.store_var(enable_sound)
 	f.store_var(enable_music)
-	f.store_var(enable_ads)
+	f.store_var(selected_theme)
 	f.close()
 	
 func load_settings():
@@ -104,4 +99,5 @@ func load_settings():
 		f.open(settings_file, File.READ)
 		enable_sound = f.get_var()
 		enable_music = f.get_var()
+		selected_theme = f.get_var()
 		f.close()
