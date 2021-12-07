@@ -58,15 +58,20 @@ var interstitial_rate = 0.2
 
 func change_theme(button):
 	selected_theme = button.text
+	theme = color_schemes[selected_theme]
 	save_settings()
+
+	# Reinitialise to apply new colourscheme
+	$"/root/Main"._ready()
 	
 func _ready():
 	load_settings()
 	theme = color_schemes[selected_theme]
 
 	var container = $"/root/Main/Screens/SettingsScreen/MarginContainer/VBoxContainer/VBoxContainer"
-	var label = $"/root/Main/Screens/SettingsScreen/MarginContainer/VBoxContainer/VBoxContainer/Label2"
-	var font = label.get_font("font")
+	var label = $"/root/Main/Screens/SettingsScreen/MarginContainer/VBoxContainer/VBoxContainer/Label"
+	var font = label.get_font("font").duplicate()
+	font.size = 20
 
 	for scheme in color_schemes:
 		var button = ToolButton.new()
