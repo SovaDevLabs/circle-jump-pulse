@@ -72,25 +72,19 @@ func _on_Jumper_captured(object):
 		$HUD.show_message("Level %s" % str(level))
 
 func set_score(value):
-	highscores.sort_custom(ScoreSorter, "sort")
-	
 	$HUD.update_score(score, value)
 	score = value
-	if (highscores.empty() or score > highscores[0].score) and !new_highscore:
+	if (highscores.empty() or score > highscores[-1].score) and !new_highscore:
 		$HUD.show_message("New\nRecord!")
 		new_highscore = true
 
 func _on_Jumper_died():
-	highscores.sort_custom(ScoreSorter, "sort")
-	
 	get_tree().call_group("circles", "implode")
 	
 	if highscores.empty() or (score > highscores[-1].score):
-		#highscores.append({'name': 'TEST', 'score': score})
-		#save_score()
-		$Screens.enter_name(score, highscores)
+		$Screens.enter_name()
 	else:
-		$Screens.game_over(score, highscores, false)
+		$Screens.game_over(null)
 	
 	$HUD.hide()
 	if settings.enable_music:
@@ -111,10 +105,10 @@ func load_score():
 	highscores.sort_custom(ScoreSorter, "sort")
 
 func save_score():
+	highscores.sort_custom(ScoreSorter, "sort")
 	if len(highscores) >= 10:
 		highscores = highscores.slice(0, 9)
-	
-	highscores.sort_custom(ScoreSorter, "sort")
+		
 	var f = File.new()
 	f.open(settings.score_file, File.WRITE)
 	f.store_var(highscores)

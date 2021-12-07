@@ -10,6 +10,12 @@ var music_buttons = {true: preload("res://assets/images/buttons/musicOn.png"),
 					
 var current_screen = null
 
+var highscore_colours = {
+	0: Color(1, 0.84, 0),  # Gold
+	1: Color(0.6, 0.6, 0.6),  # Silver
+	2: Color(0.8, 0.5, 0.2)  # Bronze
+}
+
 func _ready():
 	register_buttons()
 	change_screen($TitleScreen)
@@ -69,29 +75,30 @@ func change_screen(new_screen):
 		current_screen.appear()
 		yield(current_screen.tween, "tween_completed")
 
-func game_over(score, highscores, new_highscore):
+func game_over(score_index):
 	var score_label = $GameOverScreen/MarginContainer/VBoxContainer/Score
 	var score_box = $GameOverScreen/MarginContainer/VBoxContainer/Scores
 	
 	for child in score_box.get_children():
 		score_box.remove_child(child)
 	
-	score_label.text = "Score: %s" % score
+	score_label.text = "Score: %s" % $"/root/Main".score
 	var index = 0
-	var highlighted = false
-	for highscore in highscores:
+	for highscore in $"/root/Main".highscores:
 		if highscore:
 			var highscore_label = score_label.duplicate()
 			var font = highscore_label.get_font("font").duplicate()
 			
-			font.size = 30 - index
+			font.size = 25 - index
 			
 			highscore_label.add_font_override("font", font)
 			
-			if new_highscore and not highlighted and score == highscore.score:
-				highscore_label.add_color_override("font_color", Color(1,0,0,1))
-				highlighted = true
-			
+			# Highlight the player's new highscore in red
+			if score_index == index:
+				highscore_label.add_color_override("font_color", Color(1,0,0))
+			elif index in highscore_colours:
+				highscore_label.add_color_override("font_color", highscore_colours[index])
+
 			highscore_label.text = str(index+1, '. ', highscore.name, ": " , highscore.score)
 			score_box.add_child(highscore_label)
 			
@@ -99,7 +106,5 @@ func game_over(score, highscores, new_highscore):
 
 	change_screen($GameOverScreen)
 
-func enter_name(score, highscores):
-	$EnterNameScreen.score = score
-	$EnterNameScreen.highscores = highscores
+func enter_name():
 	change_screen($EnterNameScreen)
