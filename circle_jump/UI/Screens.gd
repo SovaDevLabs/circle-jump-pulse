@@ -106,18 +106,27 @@ func enter_name(score, highscores):
 	# CAPS and CLEAR and backspace buttons
 	# Use same name each time of launch
 	var label = $EnterNameScreen/MarginContainer/VBoxContainer/Label
-	var buttons = $EnterNameScreen/MarginContainer/VBoxContainer/Buttons
-	for chr in '123456789←':
-		var button = ToolButton.new()
-		
-		var font = label.get_font("font").duplicate()
-		font.size = 15
-		
-		button.text = chr
-		button.add_font_override("font", font)
-		button.connect("pressed", self, "ButtonPressed", [button.text])
-		
-		buttons.add_child(button)
+	var row1 = $EnterNameScreen/MarginContainer/VBoxContainer/Keys/row1
+	var row2 = $EnterNameScreen/MarginContainer/VBoxContainer/Keys/row2
+	var row3 = $EnterNameScreen/MarginContainer/VBoxContainer/Keys/row3
+	var row4 = $EnterNameScreen/MarginContainer/VBoxContainer/Keys/row4
+	for row in [
+			['123456789←', row1],
+			['abcdefghijklm', row2],
+			['nopqrstuvwxyz', row3],
+			[['CAPS', 'CLEAR'], row4]
+		]:
+		for key in row[0]:
+			var button = ToolButton.new()
+			
+			var font = label.get_font("font").duplicate()
+			font.size = 15
+			
+			button.text = key
+			button.add_font_override("font", font)
+			button.connect("pressed", self, "ButtonPressed", [button.text])
+			
+			row[1].add_child(button)
 	change_screen($EnterNameScreen)
 	
 	#$Screens.game_over(score, highscores, true)

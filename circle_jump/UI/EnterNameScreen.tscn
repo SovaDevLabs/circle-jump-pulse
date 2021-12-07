@@ -30,63 +30,75 @@ __meta__ = {
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
 margin_left = 20.0
 margin_top = 25.0
-margin_right = 543.0
-margin_bottom = 858.0
+margin_right = 460.0
+margin_bottom = 829.0
 custom_constants/separation = 125
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer"]
-margin_right = 523.0
+margin_right = 440.0
 margin_bottom = 61.0
 custom_fonts/font = SubResource( 2 )
 text = "New Highscore!"
 align = 1
 
-[node name="LineEdit" type="LineEdit" parent="MarginContainer/VBoxContainer"]
+[node name="Keys" type="VBoxContainer" parent="MarginContainer/VBoxContainer"]
 margin_top = 186.0
-margin_right = 523.0
-margin_bottom = 216.0
+margin_right = 440.0
+margin_bottom = 296.0
+custom_constants/separation = 20
+
+[node name="LineEdit" type="LineEdit" parent="MarginContainer/VBoxContainer/Keys"]
+margin_right = 440.0
+margin_bottom = 30.0
 custom_fonts/font = SubResource( 1 )
 align = 1
 max_length = 30
 expand_to_text_length = true
 placeholder_text = "Enter your name"
 
-[node name="Buttons" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
-margin_top = 341.0
-margin_right = 523.0
-margin_bottom = 341.0
+[node name="row1" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Keys"]
+margin_top = 50.0
+margin_right = 440.0
+margin_bottom = 50.0
 alignment = 1
 
-[node name="Buttons3" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
-margin_top = 466.0
-margin_right = 523.0
-margin_bottom = 466.0
+[node name="row2" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Keys"]
+margin_top = 70.0
+margin_right = 440.0
+margin_bottom = 70.0
 alignment = 1
 
-[node name="Buttons2" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
-margin_top = 591.0
-margin_right = 523.0
-margin_bottom = 591.0
+[node name="row3" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Keys"]
+margin_top = 90.0
+margin_right = 440.0
+margin_bottom = 90.0
+rect_pivot_offset = Vector2( -1347.56, -286.77 )
+alignment = 1
+
+[node name="row4" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Keys"]
+margin_top = 110.0
+margin_right = 440.0
+margin_bottom = 110.0
 rect_pivot_offset = Vector2( -1347.56, -286.77 )
 alignment = 1
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/VBoxContainer"]
-margin_top = 716.0
-margin_right = 523.0
-margin_bottom = 816.0
+margin_top = 421.0
+margin_right = 440.0
+margin_bottom = 521.0
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/VBoxContainer2"]
-margin_right = 523.0
+margin_right = 440.0
 margin_bottom = 100.0
 
 [node name="Next" type="TextureButton" parent="MarginContainer/VBoxContainer/VBoxContainer2/CenterContainer" groups=[
 "buttons",
 ]]
-margin_left = 211.0
-margin_right = 311.0
+margin_left = 170.0
+margin_right = 270.0
 margin_bottom = 100.0
 texture_normal = ExtResource( 3 )
 
