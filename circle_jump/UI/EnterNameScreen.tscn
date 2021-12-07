@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=2]
 
-[ext_resource path="res://UI/BaseScreen.gd" type="Script" id=1]
+[ext_resource path="res://UI/EnterNameScreen.gd" type="Script" id=1]
 [ext_resource path="res://assets/images/buttons/return.png" type="Texture" id=3]
 [ext_resource path="res://assets/fonts/Xolonium-Regular.ttf" type="DynamicFontData" id=4]
 
@@ -54,6 +54,7 @@ custom_fonts/font = SubResource( 1 )
 align = 1
 max_length = 30
 expand_to_text_length = true
+clear_button_enabled = true
 placeholder_text = "Enter your name"
 
 [node name="row1" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Keys"]
