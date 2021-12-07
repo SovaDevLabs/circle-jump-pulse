@@ -69,7 +69,7 @@ func change_screen(new_screen):
 		current_screen.appear()
 		yield(current_screen.tween, "tween_completed")
 
-func game_over(score, highscores):
+func game_over(score, highscores, new_highscore):
 	var score_label = $GameOverScreen/MarginContainer/VBoxContainer/Score
 	var score_box = $GameOverScreen/MarginContainer/VBoxContainer/Scores
 	
@@ -88,13 +88,36 @@ func game_over(score, highscores):
 			
 			highscore_label.add_font_override("font", font)
 			
-			if not highlighted and score == highscore.score:
+			if new_highscore and not highlighted and score == highscore.score:
 				highscore_label.add_color_override("font_color", Color(1,0,0,1))
 				highlighted = true
 			
-			highscore_label.text = str(highscore.name) + ": " + str(highscore.score)
+			highscore_label.text = str(index+1) + '. ' + str(highscore.name) + ": " + str(highscore.score)
 			score_box.add_child(highscore_label)
 			
 			index += 1
 
 	change_screen($GameOverScreen)
+
+func ButtonPressed(text):
+	print('Text:', text)
+
+func enter_name(score, highscores):
+	# CAPS and CLEAR and backspace buttons
+	# Use same name each time of launch
+	var label = $EnterNameScreen/MarginContainer/VBoxContainer/Label
+	var buttons = $EnterNameScreen/MarginContainer/VBoxContainer/Buttons
+	for chr in '123456789←':
+		var button = ToolButton.new()
+		
+		var font = label.get_font("font").duplicate()
+		font.size = 15
+		
+		button.text = chr
+		button.add_font_override("font", font)
+		button.connect("pressed", self, "ButtonPressed", [button.text])
+		
+		buttons.add_child(button)
+	change_screen($EnterNameScreen)
+	
+	#$Screens.game_over(score, highscores, true)

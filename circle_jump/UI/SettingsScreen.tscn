@@ -26,7 +26,7 @@ font_data = ExtResource( 4 )
 text = "Settings"
 
 [node name="Buttons" parent="MarginContainer/VBoxContainer" index="1"]
-margin_bottom = 328.0
+margin_bottom = 303.0
 
 [node name="Sound" type="TextureButton" parent="MarginContainer/VBoxContainer/Buttons" index="0" groups=[
 "buttons",
@@ -45,8 +45,8 @@ margin_bottom = 100.0
 texture_normal = ExtResource( 3 )
 
 [node name="Buttons3" parent="MarginContainer/VBoxContainer" index="2"]
-margin_top = 478.0
-margin_bottom = 536.0
+margin_top = 428.0
+margin_bottom = 486.0
 
 [node name="Ads" type="Button" parent="MarginContainer/VBoxContainer/Buttons3" index="0" groups=[
 "buttons",
@@ -63,8 +63,8 @@ custom_fonts/font = SubResource( 6 )
 text = "Disable Ads"
 
 [node name="Buttons2" parent="MarginContainer/VBoxContainer" index="3"]
-margin_top = 686.0
-margin_bottom = 786.0
+margin_top = 611.0
+margin_bottom = 711.0
 
 [node name="Home" type="TextureButton" parent="MarginContainer/VBoxContainer/Buttons2" index="0" groups=[
 "buttons",

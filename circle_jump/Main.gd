@@ -16,7 +16,6 @@ onready var admob = $Admob
 # https://godotengine.org/qa/57721/how-do-you-sort-an-array-of-dictionaries?show=57728#a57728
 class ScoreSorter:
 	static func sort(a, b):
-		print(a, b)
 		if a.score > b.score:
 			return true
 		return false
@@ -73,18 +72,26 @@ func _on_Jumper_captured(object):
 		$HUD.show_message("Level %s" % str(level))
 
 func set_score(value):
+	highscores.sort_custom(ScoreSorter, "sort")
+	
 	$HUD.update_score(score, value)
 	score = value
 	if (highscores.empty() or score > highscores[0].score) and !new_highscore:
 		$HUD.show_message("New\nRecord!")
 		new_highscore = true
-	
+
 func _on_Jumper_died():
-	highscores.append({'name': 'TEST', 'score': score})
-	save_score()
+	highscores.sort_custom(ScoreSorter, "sort")
 	
 	get_tree().call_group("circles", "implode")
-	$Screens.game_over(score, highscores)
+	
+	if highscores.empty() or (score > highscores[-1].score):
+		highscores.append({'name': 'TEST', 'score': score})
+		save_score()
+		$Screens.enter_name(score, highscores)
+	else:
+		$Screens.game_over(score, highscores, false)
+	
 	$HUD.hide()
 	if settings.enable_music:
 		fade_music()
@@ -102,11 +109,12 @@ func load_score():
 		highscores = f.get_var()
 		f.close()
 	highscores.sort_custom(ScoreSorter, "sort")
-		
+
 func save_score():
+	if len(highscores) >= 10:
+		highscores = highscores.slice(0, 9)
+		
 	highscores.sort_custom(ScoreSorter, "sort")
-	if len(highscores) > 10:
-		highscores = highscores.slice(0, 10)
 	var f = File.new()
 	f.open(settings.score_file, File.WRITE)
 	f.store_var(highscores)
