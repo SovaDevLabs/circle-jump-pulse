@@ -1,4 +1,3 @@
-circle_jump/.import
-build/
-.godot-ubports/
-.clickable/
+/build/
+/.clickable/
+/circle_jump/.import
