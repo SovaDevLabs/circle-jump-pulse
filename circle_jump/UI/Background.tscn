@@ -2,7 +2,7 @@
 
 [sub_resource type="Shader" id=1]
 code = "shader_type canvas_item;
-render_mode unshaded;
+render_mode unshaded, blend_disabled;
 uniform vec4 base : hint_color = vec4(0.07, 0.07, 0.15, 1.0);
 uniform vec4 accent : hint_color = vec4(0.0, 1.0, 0.57, 1.0);
 void fragment() {
