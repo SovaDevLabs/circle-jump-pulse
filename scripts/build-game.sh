@@ -3,7 +3,7 @@ set -eu
 
 project_dir=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
 build_dir=${1:-"${BUILD_DIR:?Set BUILD_DIR or pass an output directory}"}
-target_arch=${2:-"${ARCH:?Set ARCH or pass arm64 or amd64}"}
+target_arch=${2:-"${ARCH:?Set ARCH or pass arm64, armhf or amd64}"}
 mkdir -p "$build_dir"
 build_dir=$(CDPATH= cd -- "$build_dir" && pwd)
 cache=${CIRCLE_JUMP_GODOT_CACHE:-"$build_dir/godot-downloads"}
@@ -26,6 +26,7 @@ download() {
 
 case "$target_arch" in
     arm64) template=linux_x11_arm64_release ;;
+    armhf) template=linux_x11_arm32_release ;;
     amd64) template=linux_x11_64_release ;;
     *) echo "Unsupported Circle Jump target: $target_arch" >&2; exit 1 ;;
 esac
@@ -77,6 +78,17 @@ if ! "$@" --path "$source_dir" --export-pack "Ubuntu Touch" "$pack" >"$log" 2>&1
     exit 1
 fi
 unzip -p "$cache/$templates" "templates/$template" > "$build_dir/circle-jump.tmp"
+# The ARM32 template name alone does not specify the floating-point ABI.
+# Check the binary itself before installing it into an armhf Click.
+if [ "$target_arch" = armhf ]; then
+    elf=$(LC_ALL=C readelf -h -lW "$build_dir/circle-jump.tmp")
+    if ! printf '%s\n' "$elf" | grep -Eq 'Machine:[[:space:]]+ARM$' ||
+            ! printf '%s\n' "$elf" | grep -Eq 'Flags:.*hard-float ABI' ||
+            ! printf '%s\n' "$elf" | grep -Fq '[Requesting program interpreter: /lib/ld-linux-armhf.so.3]'; then
+        echo "Expected an ARM hard-float executable for armhf" >&2
+        exit 1
+    fi
+fi
 chmod 755 "$build_dir/circle-jump.tmp"
 mv -f "$build_dir/circle-jump.tmp" "$build_dir/circle-jump"
 mv -f "$pack" "$build_dir/circle_jump.pck"

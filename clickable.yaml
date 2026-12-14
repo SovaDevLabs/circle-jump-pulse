@@ -5,6 +5,7 @@ builder: custom
 build: 'sh "${ROOT}/scripts/build-game.sh"'
 
 dependencies_host:
+- binutils
 - curl
 - unzip
 - xvfb
