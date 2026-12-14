@@ -9,7 +9,6 @@
 [sub_resource type="ShaderMaterial" id=1]
 shader = ExtResource( 2 )
 shader_param/color = Color( 0.266667, 1, 0, 1 )
-shader_param/speed = 0.0
 shader_param/radius = 0.282
 shader_param/width = 0.135
 

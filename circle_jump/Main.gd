@@ -38,6 +38,7 @@ func new_game():
 	num_circles = 0
 	level = 1
 	var start = $StartPosition.position
+	$Camera2D.smoothing_enabled = true
 	$Camera2D.position = start
 	$Camera2D.reset_smoothing()
 	player = JUMPER.instance()
@@ -88,6 +89,7 @@ func _on_Jumper_captured(object):
 
 func _on_Jumper_died():
 	active_run = false
+	$Camera2D.smoothing_enabled = false
 	OS.low_processor_usage_mode = true
 	get_tree().call_group("circles", "implode")
 	$HUD.hide()
