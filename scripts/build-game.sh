@@ -47,24 +47,39 @@ download "$templates" "$templates_hash"
 unzip -p "$cache/$editor.zip" "$editor" > "$build_dir/godot-editor"
 chmod 755 "$build_dir/godot-editor"
 
-# Use a private project copy so parallel builds never share import caches.
-source_dir="$build_dir/project"
-mkdir -p "$source_dir"
+# Start from a clean staging directory even on incremental builds. Old
+# files must not satisfy a dependency deleted from the source tree.
+source_dir=$(mktemp -d "$build_dir/project.XXXXXXXX")
+trap 'rm -rf "$source_dir"' EXIT
 cp "$project_dir/circle_jump/"*.gd "$project_dir/circle_jump/Main.tscn" \
     "$project_dir/circle_jump/project.godot" "$project_dir/circle_jump/export_presets.cfg" \
     "$project_dir/circle_jump/cj_icon_64.png" "$source_dir/"
 cp -R "$project_dir/circle_jump/assets" "$project_dir/circle_jump/objects" \
     "$project_dir/circle_jump/UI" "$source_dir/"
 
+# The checked-in audio imports refer to a local editor cache. Let Godot
+# regenerate those paths before the dependency scan, keeping loop and WAV
+# settings intact. Only the disposable project copy is modified.
+sed -i '/^path=/d' "$source_dir"/assets/audio/*.import
+
 if [ "$(uname -m)" = aarch64 ]; then
     set -- xvfb-run -a "$build_dir/godot-editor" --no-window --audio-driver Dummy
 else
     set -- "$build_dir/godot-editor"
 fi
-"$@" --path "$source_dir" --export-pack "Ubuntu Touch" "$build_dir/circle_jump.pck.tmp.pck"
+# Godot 3 can return success on a broken export. Reject a missing pack
+# or a script/import error before it can replace the last working build.
+pack="$build_dir/circle_jump.pck.tmp.pck"
+rm -f "$pack"
+log="$build_dir/export.log"
+if ! "$@" --path "$source_dir" --export-pack "Ubuntu Touch" "$pack" >"$log" 2>&1 ||
+        [ ! -s "$pack" ] || grep -Eq '^(SCRIPT ERROR|ERROR):' "$log"; then
+    cat "$log" >&2
+    exit 1
+fi
 unzip -p "$cache/$templates" "templates/$template" > "$build_dir/circle-jump.tmp"
 chmod 755 "$build_dir/circle-jump.tmp"
 mv -f "$build_dir/circle-jump.tmp" "$build_dir/circle-jump"
-mv -f "$build_dir/circle_jump.pck.tmp.pck" "$build_dir/circle_jump.pck"
+mv -f "$pack" "$build_dir/circle_jump.pck"
 cp "$project_dir/click/start-circle-jump" "$build_dir/start-circle-jump"
 chmod 755 "$build_dir/start-circle-jump"
