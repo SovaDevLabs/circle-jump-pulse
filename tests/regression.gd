@@ -128,6 +128,11 @@ func run():
 	key(KEY_ESCAPE, true)
 	key(KEY_ESCAPE, false)
 	check(not paused, "Escape resumes the run")
+	game._check_suspend(game.last_tick_ms + 100)
+	check(not paused, "a slow frame does not pause play")
+	game._check_suspend(game.last_tick_ms + 1500)
+	check(paused and player.target == ring, "suspension pauses before the next orbit step")
+	game.resume_game()
 
 	ring.mode = ring.Modes.LIMITED
 	for _frame in range(100):

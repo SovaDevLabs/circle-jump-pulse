@@ -2,6 +2,7 @@ extends Node
 
 const CIRCLE = preload("res://objects/Circle.tscn")
 const JUMPER = preload("res://objects/Jumper.tscn")
+const SUSPEND_GAP_MS = 750
 
 var player
 var score = 0
@@ -11,8 +12,10 @@ var bonus = 1
 var num_circles = 0
 var active_run = false
 var playing_music = false
+var last_tick_ms = 0
 
 func _ready():
+	set_physics_process(false)
 	randomize()
 	highscores = settings.load_scores()
 	settings.connect("theme_changed", self, "_apply_theme")
@@ -32,6 +35,8 @@ func new_game():
 	if active_run:
 		return
 	active_run = true
+	last_tick_ms = OS.get_ticks_msec()
+	set_physics_process(OS.has_feature("FRT") and OS.has_environment("APP_ID"))
 	OS.low_processor_usage_mode = false
 	score = 0
 	bonus = 1
@@ -89,6 +94,7 @@ func _on_Jumper_captured(object):
 
 func _on_Jumper_died():
 	active_run = false
+	set_physics_process(false)
 	$Camera2D.smoothing_enabled = false
 	OS.low_processor_usage_mode = true
 	get_tree().call_group("circles", "implode")
@@ -120,10 +126,21 @@ func pause_game():
 		$Music.stream_paused = playing_music
 
 func resume_game():
+	last_tick_ms = OS.get_ticks_msec()
 	get_tree().paused = false
 	OS.low_processor_usage_mode = false
 	$HUD.set_paused(false)
 	$Music.stream_paused = false
+
+func _physics_process(_delta):
+	# Lomiri suspends the process when switching apps. FRT 3.6.2 does
+	# not forward SDL focus loss. Pause before the first catch-up tick.
+	_check_suspend(OS.get_ticks_msec())
+
+func _check_suspend(now_ms):
+	if now_ms - last_tick_ms >= SUSPEND_GAP_MS:
+		pause_game()
+	last_tick_ms = now_ms
 
 func _notification(what):
 	if what == MainLoop.NOTIFICATION_WM_FOCUS_OUT:
