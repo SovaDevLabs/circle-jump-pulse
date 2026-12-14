@@ -19,6 +19,14 @@ The earlier single-commit upload is preserved in the [snapshot archive](https://
 
 Parts of the Pulse fork were developed with assistance from **ChatGPT Codex (GPT-6.2 Sol)**. Codex helped with Ubuntu Touch packaging, selected gameplay and UI changes, performance tuning, automated checks, emulator testing and the repository migration. The new launcher icon was made with OpenAI ImageGen. The original game and Ubuntu Touch port are credited above. The Ubuntu Touch port’s original Git commits and authorship are preserved in this repository.
 
+## 0.0.1-alpha.2 adds ARMHF
+
+Install [Circle Jump Pulse from OpenStore](https://open-store.io/app/circlejumppulse.sovadev/) on Ubuntu Touch 24.04. The store selects the package for your system. For manual installation, [download the ARMHF Click](https://github.com/SovaDevLabs/circle-jump-pulse/releases/download/v0.0.1-alpha.2/circlejumppulse.sovadev_0.0.1-alpha.2_armhf.click) or [see all three packages](https://github.com/SovaDevLabs/circle-jump-pulse/releases/tag/v0.0.1-alpha.2).
+
+Use `dpkg --print-architecture` on the phone to choose between `armhf`, `arm64` and `amd64`. A 64-bit processor can run a 32-bit Ubuntu Touch installation. The ARMHF package uses Godot 3.6.2's 32-bit hard-float runtime for ARMv8-A. Older ARMv7-only CPUs and physical Redmi 9A and 9C phones have not been verified. [Device feedback is welcome in issue #1](https://github.com/SovaDevLabs/circle-jump-pulse/issues/1).
+
+The game, graphics, scoring and save format are unchanged from 0.0.1-alpha.1.
+
 ## 0.0.1-alpha.1 technical update
 
 The ship now accepts a touch with any contact ID, a left click or Space. A jump on the first frame uses the same direction as the ship. The camera and rings stop triggering constant redraws in menus and on pause. The 2D game also uses smaller shadow buffers.
@@ -52,6 +60,7 @@ Install [Clickable](https://clickable-ut.dev/) 8.10 or later on a Linux build ho
 
 ```sh
 clickable build --arch arm64
+clickable build --arch armhf
 clickable build --arch amd64
 ```
 
