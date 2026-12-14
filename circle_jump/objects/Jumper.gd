@@ -4,7 +4,8 @@ signal captured
 signal died
 
 const JUMP_SPEED = 1500.0
-const TRAIL_LENGTH = 25
+const TRAIL_LENGTH = 16
+const TRAIL_STEP = 6.0
 
 onready var trail = $Trail/Points
 var velocity = Vector2.ZERO
@@ -50,6 +51,8 @@ func _physics_process(delta):
 	else:
 		position += velocity * delta
 	var count = trail.get_point_count()
+	if count > 0 and trail.get_point_position(count - 1).distance_squared_to(position) < TRAIL_STEP * TRAIL_STEP:
+		return
 	if count >= TRAIL_LENGTH:
 		trail.remove_point(0)
 	trail.add_point(position)

@@ -32,6 +32,7 @@ func new_game():
 	if active_run:
 		return
 	active_run = true
+	OS.low_processor_usage_mode = false
 	score = 0
 	bonus = 1
 	num_circles = 0
@@ -87,6 +88,7 @@ func _on_Jumper_captured(object):
 
 func _on_Jumper_died():
 	active_run = false
+	OS.low_processor_usage_mode = true
 	get_tree().call_group("circles", "implode")
 	$HUD.hide()
 	$Music.stop()
@@ -111,11 +113,13 @@ func reset_bonus():
 func pause_game():
 	if active_run and not get_tree().paused:
 		get_tree().paused = true
+		OS.low_processor_usage_mode = true
 		$HUD.set_paused(true)
 		$Music.stream_paused = playing_music
 
 func resume_game():
 	get_tree().paused = false
+	OS.low_processor_usage_mode = false
 	$HUD.set_paused(false)
 	$Music.stream_paused = false
 
