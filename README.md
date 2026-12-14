@@ -17,9 +17,17 @@ The earlier single-commit upload is preserved in the [snapshot archive](https://
 
 ## AI assistance
 
-Parts of the Pulse fork were developed with assistance from **ChatGPT Codex (GPT-6.2 Sol)**. Codex helped with Ubuntu Touch packaging, selected gameplay and UI changes, emulator testing, and the repository migration. The new launcher icon was made with OpenAI ImageGen. The original game and Ubuntu Touch port are credited above. The Ubuntu Touch port’s original Git commits and authorship are preserved in this repository.
+Parts of the Pulse fork were developed with assistance from **ChatGPT Codex (GPT-6.2 Sol)**. Codex helped with Ubuntu Touch packaging, selected gameplay and UI changes, performance tuning, automated checks, emulator testing and the repository migration. The new launcher icon was made with OpenAI ImageGen. The original game and Ubuntu Touch port are credited above. The Ubuntu Touch port’s original Git commits and authorship are preserved in this repository.
 
-## 0.0.1 alpha
+## 0.0.1-alpha.1 technical update
+
+The ship now accepts a touch with any contact ID, a left click or Space. A jump on the first frame uses the same direction as the ship. The camera and rings stop triggering constant redraws in menus and on pause. The 2D game also uses smaller shadow buffers.
+
+On the ARM64 Ubuntu Touch emulator, game-process PSS on the first orbit fell from **306.9 to 149.9 MiB**. Paused CPU usage fell from **99.2% to 3.7% of one core**. CPU usage during play stayed similar. Five reference frames matched the published alpha byte for byte.
+
+[Measurements, test commands and limits](review/performance.md) · [GitHub Actions](https://github.com/SovaDevLabs/circle-jump-pulse/actions/workflows/ubuntu-touch.yml)
+
+## Published 0.0.1 alpha
 
 Circle Jump Pulse uses Godot 3.6.2 in GLES2 mode and launches through Lomiri’s XWayland integration. The packages target Ubuntu Touch 24.04-1.3 and newer 24.04-1.x releases, as well as 24.04-2.x. [UBports 24.04-1.3 release notes](https://ubports.com/blog/ubports-news-1/ubuntu-touch-24-04-1-3-release-and-updates-on-ubuntu-touch-24-04-2-0-3996) · [24.04-2.x app compatibility](https://forums.ubports.com/topic/12474/changes-in-ubuntu-touch-24.04-2.0-for-app-developers)
 
