@@ -13,9 +13,28 @@
 
 The main branch preserves the original Ubuntu Touch port’s Git history. [Compare the upstream baseline with v0.0.1-alpha](https://github.com/SovaDevLabs/circle-jump-pulse/compare/36722f13844b7c7bc6ac21850091f4de21219f1a...v0.0.1-alpha) or [review the four commits](review/README.md).
 
+The earlier single-commit upload is preserved in the [snapshot archive](https://github.com/SovaDevLabs/circle-jump-pulse-snapshot). If you cloned that repository before the migration, make a fresh clone to pick up the restored ancestry and release tag. The restored tag has the same source-file contents as the alpha upload and preserves the original executable modes.
+
+## AI assistance
+
+Parts of the Pulse fork were developed with assistance from **ChatGPT Codex (GPT-6.2 Sol)**. Codex helped with Ubuntu Touch packaging, selected gameplay and UI changes, emulator testing, and the repository migration. The new launcher icon was made with OpenAI ImageGen. The original game and Ubuntu Touch port are credited above. The Ubuntu Touch port’s original Git commits and authorship are preserved in this repository.
+
 ## 0.0.1 alpha
 
-This edition uses Godot 3.6.2 in GLES2 mode and launches through Lomiri's XWayland integration. It targets Ubuntu Touch 24.04-1.3 and newer 24.04-1.x releases, as well as 24.04-2.x. The ARM64 build was installed and tested on a 24.04-2.x PDK image. [UBports 24.04-1.3 release notes](https://ubports.com/blog/ubports-news-1/ubuntu-touch-24-04-1-3-release-and-updates-on-ubuntu-touch-24-04-2-0-3996) · [24.04-2.x app compatibility](https://forums.ubports.com/topic/12474/changes-in-ubuntu-touch-24.04-2.0-for-app-developers)
+Circle Jump Pulse uses Godot 3.6.2 in GLES2 mode and launches through Lomiri’s XWayland integration. The packages target Ubuntu Touch 24.04-1.3 and newer 24.04-1.x releases, as well as 24.04-2.x. [UBports 24.04-1.3 release notes](https://ubports.com/blog/ubports-news-1/ubuntu-touch-24-04-1-3-release-and-updates-on-ubuntu-touch-24-04-2-0-3996) · [24.04-2.x app compatibility](https://forums.ubports.com/topic/12474/changes-in-ubuntu-touch-24.04-2.0-for-app-developers)
+
+- [GitHub release and Click packages](https://github.com/SovaDevLabs/circle-jump-pulse/releases/tag/v0.0.1-alpha)
+- [OpenStore listing](https://open-store.io/app/circlejumppulse.sovadev/)
+
+### Verification and known limits
+
+| Target | Coverage |
+| --- | --- |
+| Ubuntu Touch 24.04-2.x, ARM64 | All four commits leading to the alpha built as Click packages, passed `click-review`, and smoke-launched in the PDK. The published alpha also installed and launched through Lomiri. |
+| AMD64 | The release package built and passed `click-review`. Runtime testing is pending. |
+| Ubuntu Touch 24.04-1.x and physical phones | Runtime testing is pending. Performance on phone hardware has yet to be measured. |
+
+The ARM64 and AMD64 packages on the restored release have the same SHA-256 digests as the original release assets.
 
 ## Build a Click
 
