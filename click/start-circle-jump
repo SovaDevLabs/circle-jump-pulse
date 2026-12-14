@@ -2,7 +2,7 @@
 set -eu
 
 if [ -n "${XDG_CACHE_HOME:-}" ]; then
-    export MESA_SHADER_CACHE_DIR="$XDG_CACHE_HOME/circlejump.abmyii"
+    export MESA_SHADER_CACHE_DIR="$XDG_CACHE_HOME/circlejumppulse.sovadev"
 fi
 
 exec circle-jump --main-pack circle_jump.pck --fullscreen "$@"

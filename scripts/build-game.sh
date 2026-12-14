@@ -66,3 +66,5 @@ unzip -p "$cache/$templates" "templates/$template" > "$build_dir/circle-jump.tmp
 chmod 755 "$build_dir/circle-jump.tmp"
 mv -f "$build_dir/circle-jump.tmp" "$build_dir/circle-jump"
 mv -f "$build_dir/circle_jump.pck.tmp.pck" "$build_dir/circle_jump.pck"
+cp "$project_dir/click/start-circle-jump" "$build_dir/start-circle-jump"
+chmod 755 "$build_dir/start-circle-jump"

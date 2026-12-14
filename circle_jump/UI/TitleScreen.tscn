@@ -43,6 +43,12 @@ custom_fonts/font = SubResource( 1 )
 text = "Jump"
 align = 1
 
+[node name="Edition" type="Label" parent="MarginContainer/VBoxContainer/Title"]
+custom_fonts/font = SubResource( 3 )
+custom_colors/font_color = Color( 0.76, 0.81, 0.91, 1 )
+text = "P U L S E"
+align = 1
+
 [node name="Best" type="Label" parent="MarginContainer/VBoxContainer"]
 custom_fonts/font = SubResource( 3 )
 text = "BEST  0"

@@ -1,6 +1,6 @@
 {
     "architecture": "@CLICK_ARCH@",
-    "description": "A one-touch arcade game about jumping between rings.",
+    "description": "A one-touch arcade game. Community fork of Circle Jump by KidsCanCode.",
     "framework": "@CLICK_FRAMEWORK@",
     "hooks": {
         "circlejump": {
@@ -8,8 +8,8 @@
             "desktop": "circlejump.desktop"
         }
     },
-    "maintainer": "Abdurrahmaan Iqbal <abdurrahmaaniqbal@hotmail.com>",
-    "name": "circlejump.abmyii",
-    "title": "Circle Jump",
-    "version": "2.1.0"
+    "maintainer": "SovaDevLabs <76030464+SovaDevLabs@users.noreply.github.com>",
+    "name": "circlejumppulse.sovadev",
+    "title": "Circle Jump Pulse",
+    "version": "0.0.1-alpha"
 }

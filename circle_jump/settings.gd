@@ -14,7 +14,7 @@ const THEME_NAMES = {
 
 var enable_sound = false
 var enable_music = false
-var selected_theme = "NEON1"
+var selected_theme = "PULSE"
 var theme
 var circles_per_level = 5
 

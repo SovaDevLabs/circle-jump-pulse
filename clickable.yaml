@@ -2,7 +2,7 @@ clickable_minimum_required: 8.10.0
 framework: ubuntu-touch-24.04-1.x
 
 builder: custom
-build: '"${ROOT}/scripts/build-game.sh"'
+build: 'sh "${ROOT}/scripts/build-game.sh"'
 
 dependencies_host:
 - curl
@@ -16,7 +16,7 @@ install_root_data:
 - click/manifest.json
 - click/circlejump.apparmor
 - click/circlejump.desktop
-- click/start-circle-jump
+- ${BUILD_DIR}/start-circle-jump
 - click/icon.png
 - click/licenses
 - circle_jump/LICENSE
