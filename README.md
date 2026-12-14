@@ -9,6 +9,10 @@
 - **Original game by KidsCanCode.** [Original Circle Jump source code](https://github.com/kidscancode/circle_jump)
 - **Original Ubuntu Touch port by Abdurrahmaan Iqbal (abmyii) and contributors.** [Ubuntu Touch port source code](https://gitlab.com/abmyii/ubports-circle-jump)
 
+## Upstream history and changes
+
+The main branch preserves the original Ubuntu Touch port’s Git history. [Compare the upstream baseline with v0.0.1-alpha](https://github.com/SovaDevLabs/circle-jump-pulse/compare/36722f13844b7c7bc6ac21850091f4de21219f1a...v0.0.1-alpha) or [review the four commits](review/README.md).
+
 ## 0.0.1 alpha
 
 This edition uses Godot 3.6.2 in GLES2 mode and launches through Lomiri's XWayland integration. It targets Ubuntu Touch 24.04-1.3 and newer 24.04-1.x releases, as well as 24.04-2.x. The ARM64 build was installed and tested on a 24.04-2.x PDK image. [UBports 24.04-1.3 release notes](https://ubports.com/blog/ubports-news-1/ubuntu-touch-24-04-1-3-release-and-updates-on-ubuntu-touch-24-04-2-0-3996) · [24.04-2.x app compatibility](https://forums.ubports.com/topic/12474/changes-in-ubuntu-touch-24.04-2.0-for-app-developers)
