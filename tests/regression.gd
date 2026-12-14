@@ -66,6 +66,9 @@ func run():
 	mouse(play, true)
 	mouse(play, false)
 	check(game.active_run and not OS.low_processor_usage_mode, "Play starts a run")
+	if not game.active_run or not is_instance_valid(game.player):
+		quit(1)
+		return
 	var player = game.player
 	var first = player.target
 	check(player.transform.x.is_equal_approx(Vector2.UP), "first frame points up")
@@ -96,8 +99,12 @@ func run():
 			"overlapping touch and mouse events cannot relaunch a flying ship")
 	for _frame in range(40):
 		yield(self, "idle_frame")
-	check(game.score == 1 and game.bonus == 2 and get_nodes_in_group("circles").size() == 2,
+	var landed = game.active_run and is_instance_valid(player) and is_instance_valid(player.target)
+	check(landed and game.score == 1 and game.bonus == 2 and get_nodes_in_group("circles").size() == 2,
 			"first landing scores once and retires the old ring")
+	if not landed:
+		quit(1)
+		return
 
 	var ring = player.target
 	var pause_at = center(hud.get_node("Pause"))
@@ -128,8 +135,11 @@ func run():
 	check(game.active_run and game.bonus == 1 and ring.current_orbits == 1, "one lap resets the bonus")
 	for _frame in range(190):
 		yield(self, "idle_frame")
-	check(not game.active_run and OS.low_processor_usage_mode and screens.current_screen.name == "EnterNameScreen",
+	check(not game.active_run and OS.low_processor_usage_mode and screens.current_screen == screens.get_node("EnterNameScreen"),
 			"the third lap ends the run")
+	if game.active_run:
+		quit(1)
+		return
 	game.record_score("Pulse")
 	check(game.best_score() == 1 and screens.current_screen.name == "GameOverScreen", "score recorded")
 	for _frame in range(30):
@@ -141,6 +151,9 @@ func run():
 		mouse(retry, false)
 		check(game.active_run and game.score == 0 and get_nodes_in_group("circles").size() == 2,
 				"clean restart for " + method)
+		if not game.active_run or not is_instance_valid(game.player):
+			quit(1)
+			return
 		match method:
 			"mouse":
 				mouse(field, true)
