@@ -19,15 +19,17 @@ The earlier single-commit upload is preserved in the [snapshot archive](https://
 
 Parts of the Pulse fork were developed with assistance from **ChatGPT Codex (GPT-6.2 Sol)**. Codex helped with Ubuntu Touch packaging, selected gameplay and UI changes, performance tuning, automated checks, emulator testing and the repository migration. The new launcher icon was made with OpenAI ImageGen. The original game and Ubuntu Touch port are credited above. The Ubuntu Touch port’s original Git commits and authorship are preserved in this repository.
 
-## 0.0.1-alpha.3 improves frame times
+## 0.0.1-alpha.4 fixes startup on ARM
 
-Install [Circle Jump Pulse from OpenStore](https://open-store.io/app/circlejumppulse.sovadev/) on Ubuntu Touch 24.04. The store selects the package for your system. For manual installation, [download the ARMHF Click](https://github.com/SovaDevLabs/circle-jump-pulse/releases/download/v0.0.1-alpha.3/circlejumppulse.sovadev_0.0.1-alpha.3_armhf.click) or [see all three packages](https://github.com/SovaDevLabs/circle-jump-pulse/releases/tag/v0.0.1-alpha.3).
+If alpha.3 closes before the menu appears, update in [OpenStore](https://open-store.io/app/circlejumppulse.sovadev/). You can install over the existing app and keep your scores and settings. For manual installation, [download ARM64](https://github.com/SovaDevLabs/circle-jump-pulse/releases/download/v0.0.1-alpha.4/circlejumppulse.sovadev_0.0.1-alpha.4_arm64.click), [download ARMHF](https://github.com/SovaDevLabs/circle-jump-pulse/releases/download/v0.0.1-alpha.4/circlejumppulse.sovadev_0.0.1-alpha.4_armhf.click) or [see all packages](https://github.com/SovaDevLabs/circle-jump-pulse/releases/tag/v0.0.1-alpha.4).
 
-The game now draws directly to the window and skips transparent borders around the rings. It keeps the original resolution, artwork, physics, scoring and saves. The frame rate target remains 60 FPS.
+On an ARM64 phone running Ubuntu Touch 24.04-1.6, the native Wayland runtime in alpha.3 reported framebuffer and shader errors and crashed. The system stopped the app before the X11 fallback could open its window. Alpha.4 starts the official Godot 3.6.2 X11 runtime directly through Lomiri’s XWayland integration. The ARM packages are smaller because they ship a single runtime.
 
-ARMHF and ARM64 try native Wayland through SDL2 and EGL using [Emanuele Fornara’s FRT 3.6.2-1](https://github.com/efornara/frt/releases/tag/3.6.2-1) ([license](click/licenses/FRT-LICENSE.txt)). Both Clicks include the official X11 runtime for fallback, which increases download size. AMD64 continues to use X11. Set `PULSE_FORCE_X11=1` when running the launcher from a terminal to compare paths. GPU acceleration depends on the device driver.
+The launcher and engine match alpha.2 byte for byte. The game pack matches alpha.3, retaining direct rendering, the ring optimizations, artwork and controls. The 60 FPS target is unchanged. Actual frame rates on phones still depend on the graphics driver.
 
-[Frame times and test procedure](review/rendering.md) · [Compare with alpha.2](https://github.com/SovaDevLabs/circle-jump-pulse/compare/v0.0.1-alpha.2...v0.0.1-alpha.3)
+The ARM64 emulator passed an upgrade from alpha.3, three cold starts and a jump onto the next ring. The packaged ARM64 and ARMHF executables passed all 27 checks with drawing enabled, using QEMU for ARMHF. CI extracts each Click and verifies that the launcher starts X11 exactly once even when both display variables are set.
+
+[Frame times and test procedure](review/rendering.md) · [Compare with alpha.3](https://github.com/SovaDevLabs/circle-jump-pulse/compare/v0.0.1-alpha.3...v0.0.1-alpha.4)
 
 ## 0.0.1-alpha.2 added ARMHF
 
@@ -48,7 +50,7 @@ Circle Jump Pulse uses Godot 3.6.2 in GLES2 mode and launches through Lomiri’s
 - [GitHub release and Click packages](https://github.com/SovaDevLabs/circle-jump-pulse/releases/tag/v0.0.1-alpha)
 - [OpenStore listing](https://open-store.io/app/circlejumppulse.sovadev/)
 
-### Verification and known limits
+### Original alpha verification and known limits
 
 On a fresh Ubuntu Touch emulator, Lomiri can display a gesture tutorial over the game. While the hint about swiping from the top was visible, some test taps never reached Godot. Check for this overlay if input stops responding. In a separate run, two virtual touchscreen taps started the game and landed the ship on the next ring for one point and a 2× multiplier.
 
@@ -72,7 +74,7 @@ clickable build --arch amd64
 
 Find the packages under `build/*/app/`. The source code is distributed under the [MIT License](LICENSE). Run `clickable install --arch arm64` with an ARM64 phone or emulator connected through ADB. For a desktop preview, open `circle_jump/project.godot` in Godot 3.6.2. Click, tap or press Space to jump. Pause from the game screen or with Escape.
 
-The first package build downloads the official Godot editor and release templates, verifies their SHA-512 digests and exports the game pack from source. ARM builds also verify the matching FRT release with SHA-256. Set `CIRCLE_JUMP_GODOT_CACHE` to a directory inside the checkout to reuse downloads across clean builds and architectures.
+The first package build downloads the official Godot editor and release templates, verifies their SHA-512 digests and exports the game pack from source. Set `CIRCLE_JUMP_GODOT_CACHE` to a directory inside the checkout to reuse downloads across clean builds and architectures.
 
 ## Saved scores and settings
 

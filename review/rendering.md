@@ -1,5 +1,7 @@
 # Frame times in 0.0.1-alpha.3
 
+Alpha.4 keeps the game pack measured here and uses the official X11 runtime on all architectures. The native Wayland launcher described below shipped only in alpha.3. See the [startup fix](../README.md#001-alpha4-fixes-startup-on-arm).
+
 ## First orbit at 720 × 1280
 
 | Software renderer | Alpha.2 median | Alpha.3 median | Alpha.2 p95 | Alpha.3 p95 |
