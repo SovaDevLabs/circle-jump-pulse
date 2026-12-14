@@ -6,7 +6,7 @@ build-click:
   image: clickable/ci-ut24.04-1.x-${CLICKABLE_ARCH}:8.10.0
   parallel:
     matrix:
-      - CLICKABLE_ARCH: [arm64, amd64]
+      - CLICKABLE_ARCH: [arm64, armhf, amd64]
   variables:
     CIRCLE_JUMP_GODOT_CACHE: ${CI_PROJECT_DIR}/.godot-build-cache
   cache:

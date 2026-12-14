@@ -25,6 +25,8 @@ jobs:
           # Clickable 8.10.0 cross-build images running on x86_64.
           - arch: arm64
             image: clickable/ci-ut24.04-1.x-arm64@sha256:c61f75872ee95b5678f306bb10963bdfc11d033377dfc3d8e52613a6a38b8acb
+          - arch: armhf
+            image: clickable/ci-ut24.04-1.x-armhf@sha256:50d62b21f36ac2b74609eceee3fa878dd3e309946f7c8ab0e1e4f3e5a10780bf
           - arch: amd64
             image: clickable/ci-ut24.04-1.x-amd64@sha256:e5a8b7592539d00bd0de77e8c54de1fc9b4c95711abc903513d3ac91bda24f79
     container:
