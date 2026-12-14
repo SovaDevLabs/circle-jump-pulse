@@ -19,13 +19,19 @@ The earlier single-commit upload is preserved in the [snapshot archive](https://
 
 Parts of the Pulse fork were developed with assistance from **ChatGPT Codex (GPT-6.2 Sol)**. Codex helped with Ubuntu Touch packaging, selected gameplay and UI changes, performance tuning, automated checks, emulator testing and the repository migration. The new launcher icon was made with OpenAI ImageGen. The original game and Ubuntu Touch port are credited above. The Ubuntu Touch port’s original Git commits and authorship are preserved in this repository.
 
-## 0.0.1-alpha.2 adds ARMHF
+## 0.0.1-alpha.3 improves frame times
 
-Install [Circle Jump Pulse from OpenStore](https://open-store.io/app/circlejumppulse.sovadev/) on Ubuntu Touch 24.04. The store selects the package for your system. For manual installation, [download the ARMHF Click](https://github.com/SovaDevLabs/circle-jump-pulse/releases/download/v0.0.1-alpha.2/circlejumppulse.sovadev_0.0.1-alpha.2_armhf.click) or [see all three packages](https://github.com/SovaDevLabs/circle-jump-pulse/releases/tag/v0.0.1-alpha.2).
+Install [Circle Jump Pulse from OpenStore](https://open-store.io/app/circlejumppulse.sovadev/) on Ubuntu Touch 24.04. The store selects the package for your system. For manual installation, [download the ARMHF Click](https://github.com/SovaDevLabs/circle-jump-pulse/releases/download/v0.0.1-alpha.3/circlejumppulse.sovadev_0.0.1-alpha.3_armhf.click) or [see all three packages](https://github.com/SovaDevLabs/circle-jump-pulse/releases/tag/v0.0.1-alpha.3).
 
-Use `dpkg --print-architecture` on the phone to choose between `armhf`, `arm64` and `amd64`. A 64-bit processor can run a 32-bit Ubuntu Touch installation. The ARMHF package uses Godot 3.6.2's 32-bit hard-float runtime for ARMv8-A. Older ARMv7-only CPUs and physical Redmi 9A and 9C phones have not been verified. [Device feedback is welcome in issue #1](https://github.com/SovaDevLabs/circle-jump-pulse/issues/1).
+The game now draws directly to the window and skips transparent borders around the rings. It keeps the original resolution, artwork, physics, scoring and saves. The frame rate target remains 60 FPS.
 
-The game, graphics, scoring and save format are unchanged from 0.0.1-alpha.1.
+ARMHF and ARM64 try native Wayland through SDL2 and EGL using [Emanuele Fornara’s FRT 3.6.2-1](https://github.com/efornara/frt/releases/tag/3.6.2-1) ([license](click/licenses/FRT-LICENSE.txt)). Both Clicks include the official X11 runtime for fallback, which increases download size. AMD64 continues to use X11. Set `PULSE_FORCE_X11=1` when running the launcher from a terminal to compare paths. GPU acceleration depends on the device driver.
+
+[Frame times and test procedure](review/rendering.md) · [Compare with alpha.2](https://github.com/SovaDevLabs/circle-jump-pulse/compare/v0.0.1-alpha.2...v0.0.1-alpha.3)
+
+## 0.0.1-alpha.2 added ARMHF
+
+Use `dpkg --print-architecture` on the phone to choose between `armhf`, `arm64` and `amd64`. A 64-bit processor can run a 32-bit Ubuntu Touch installation. The ARMHF package targets ARMv8-A. Older ARMv7-only CPUs remain unverified. A community tester [confirmed alpha.2 on a Redmi 9C NFC](https://github.com/SovaDevLabs/circle-jump-pulse/issues/1#issuecomment-7686698119). Frame times for alpha.3 on that phone are still unknown.
 
 ## 0.0.1-alpha.1 technical update
 
@@ -66,7 +72,7 @@ clickable build --arch amd64
 
 Find the packages under `build/*/app/`. The source code is distributed under the [MIT License](LICENSE). Run `clickable install --arch arm64` with an ARM64 phone or emulator connected through ADB. For a desktop preview, open `circle_jump/project.godot` in Godot 3.6.2. Click, tap or press Space to jump. Pause from the game screen or with Escape.
 
-The first package build downloads the Godot editor and release templates from the official Godot release, verifies their SHA-512 digests and exports the game pack from source. Set `CIRCLE_JUMP_GODOT_CACHE` to a directory inside the checkout to reuse downloads across clean builds and architectures.
+The first package build downloads the official Godot editor and release templates, verifies their SHA-512 digests and exports the game pack from source. ARM builds also verify the matching FRT release with SHA-256. Set `CIRCLE_JUMP_GODOT_CACHE` to a directory inside the checkout to reuse downloads across clean builds and architectures.
 
 ## Saved scores and settings
 
