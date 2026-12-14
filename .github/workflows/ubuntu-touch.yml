@@ -1,0 +1,39 @@
+name: Ubuntu Touch
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ubuntu-touch-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Build and verify ${{ matrix.arch }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Clickable 8.10.0 cross-build images running on x86_64.
+          - arch: arm64
+            image: clickable/ci-ut24.04-1.x-arm64@sha256:c61f75872ee95b5678f306bb10963bdfc11d033377dfc3d8e52613a6a38b8acb
+          - arch: amd64
+            image: clickable/ci-ut24.04-1.x-amd64@sha256:e5a8b7592539d00bd0de77e8c54de1fc9b4c95711abc903513d3ac91bda24f79
+    container:
+      image: ${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Build Click and run click-review
+        run: clickable build --arch "${{ matrix.arch }}"
+      - name: Check the exported pack with the host Godot editor
+        run: scripts/test-game.sh build/*/app
