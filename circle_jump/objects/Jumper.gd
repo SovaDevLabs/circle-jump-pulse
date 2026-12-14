@@ -4,6 +4,7 @@ signal captured
 signal died
 
 const JUMP_SPEED = 1500.0
+const EXIT_MARGIN = 24.0
 const TRAIL_LENGTH = 16
 const TRAIL_STEP = 6.0
 
@@ -59,6 +60,12 @@ func _physics_process(delta):
 		global_transform = target.orbit_position.global_transform
 	else:
 		position += velocity * delta
+		# Compare in playfield coordinates, before Window applies the
+		# display scale and letterboxing. Allow the whole ship to leave.
+		var screen_position = get_global_transform_with_canvas().origin
+		if not get_viewport_rect().grow(EXIT_MARGIN).has_point(screen_position):
+			die()
+			return
 	var count = trail.get_point_count()
 	if count > 0 and trail.get_point_position(count - 1).distance_squared_to(position) < TRAIL_STEP * TRAIL_STEP:
 		return
@@ -80,7 +87,3 @@ func die():
 	target = null
 	emit_signal("died")
 	queue_free()
-
-func _on_VisibilityNotifier2D_screen_exited():
-	if not is_instance_valid(target):
-		die()

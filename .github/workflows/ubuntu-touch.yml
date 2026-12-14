@@ -41,5 +41,7 @@ jobs:
         run: tests/launcher.sh build/*/app/*.click
       - name: Check the exported pack with the host Godot editor
         run: scripts/test-game.sh build/*/app
-      - name: Check touch coordinates and letterboxing on a tall display
+      - name: Check touch input and missed jumps on a tall display
         run: scripts/test-game.sh build/*/app 720x1600
+      - name: Check Game over and replay at the affected phone's window size
+        run: scripts/test-game.sh build/*/app 1080x2277
