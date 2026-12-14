@@ -10,9 +10,10 @@ export XDG_CACHE_HOME="$HOME/cache" XDG_CONFIG_HOME="$HOME/config"
 mkdir -p "$XDG_DATA_HOME" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME"
 
 export LIBGL_ALWAYS_SOFTWARE=1
-set -- xvfb-run -a -s '-screen 0 720x1280x24' "$build_dir/godot-editor" --audio-driver Dummy
+resolution=${2:-480x854}
+set -- xvfb-run -a -s "-screen 0 ${resolution}x24" "$build_dir/godot-editor" --audio-driver Dummy
 log="$HOME/test.log"
-if ! timeout 60 "$@" --resolution 480x854 --fixed-fps 60 \
+if ! timeout 60 "$@" --resolution "$resolution" --fixed-fps 60 \
         --main-pack "$build_dir/circle_jump.pck" --script "$project_dir/tests/regression.gd" >"$log" 2>&1; then
     cat "$log"
     exit 1

@@ -17,6 +17,10 @@ func check(ok, label):
 		print("PASS ", label)
 
 func dispatch(event):
+	if event is InputEventMouseButton or event is InputEventScreenTouch:
+		event.position = get_root().get_final_transform().xform(event.position)
+		if event is InputEventMouseButton:
+			event.global_position = event.position
 	Input.parse_input_event(event)
 	Input.flush_buffered_events()
 
@@ -56,9 +60,11 @@ func run():
 	get_root().add_child(game)
 	screens = game.get_node("Screens")
 	var hud = game.get_node("HUD")
-	var field = get_root().size / 2
+	var field = get_root().get_visible_rect().size / 2
 	for _frame in range(20):
 		yield(self, "idle_frame")
+	var screen_center = get_root().get_final_transform().xform(field)
+	check(screen_center.distance_to(OS.window_size / 2) <= 1.0, "playfield stays centered")
 	check(OS.low_processor_usage_mode and not game.get_node("Camera2D").smoothing_enabled,
 			"menu is idle")
 	seed(1988)
