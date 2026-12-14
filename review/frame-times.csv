@@ -1,0 +1,13 @@
+renderer,run,version,frames,fps,median_ms,p95_ms
+llvmpipe,1,0.0.1-alpha.2,553,184.26,5.058,7.005
+llvmpipe,1,0.0.1-alpha.3,947,315.49,2.999,4.469
+llvmpipe,2,0.0.1-alpha.2,558,185.88,5.048,6.989
+llvmpipe,2,0.0.1-alpha.3,934,311.13,2.98,4.739
+llvmpipe,3,0.0.1-alpha.2,555,184.82,5.07,7.122
+llvmpipe,3,0.0.1-alpha.3,967,322.31,2.954,4.168
+softpipe,1,0.0.1-alpha.2,24,5.76,173.587,175.9
+softpipe,1,0.0.1-alpha.3,28,9.19,108.055,113.467
+softpipe,2,0.0.1-alpha.2,24,5.75,172.706,174.652
+softpipe,2,0.0.1-alpha.3,29,9.34,106.971,108.165
+softpipe,3,0.0.1-alpha.2,24,5.84,171.211,171.816
+softpipe,3,0.0.1-alpha.3,29,9.38,106.546,107.263
