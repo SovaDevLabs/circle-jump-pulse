@@ -36,6 +36,8 @@ Circle Jump Pulse uses Godot 3.6.2 in GLES2 mode and launches through Lomiri’s
 
 ### Verification and known limits
 
+On a fresh Ubuntu Touch emulator, Lomiri can display a gesture tutorial over the game. While the hint about swiping from the top was visible, some test taps never reached Godot. Check for this overlay if input stops responding. In a separate run, two virtual touchscreen taps started the game and landed the ship on the next ring for one point and a 2× multiplier.
+
 | Target | Coverage |
 | --- | --- |
 | Ubuntu Touch 24.04-2.x, ARM64 | All four commits leading to the alpha built as Click packages, passed `click-review`, and smoke-launched in the PDK. The published alpha also installed and launched through Lomiri. |
