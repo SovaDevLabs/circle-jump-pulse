@@ -50,3 +50,9 @@ quality/intended_usage/framebuffer_allocation=0
 quality/intended_usage/framebuffer_allocation.mobile=0
 vram_compression/import_etc=true
 quality/dynamic_fonts/use_oversampling=false
+; The game is entirely 2D. Keep unused GLES2 shadow maps at their minimum sizes.
+quality/directional_shadow/size=256
+quality/directional_shadow/size.mobile=256
+quality/shadow_atlas/size=256
+quality/shadow_atlas/size.mobile=256
+quality/shadow_atlas/cubemap_size=64
