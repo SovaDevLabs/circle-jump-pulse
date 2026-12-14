@@ -179,5 +179,23 @@ func run():
 			"saved scores are validated, sorted and capped")
 	check(game.get_node("Music").stream.loop and game.get_node("Screens/Click").stream != null,
 			"packed audio resources load and music loops")
+
+	# Exercise the real deferred cleanup paths without drawing 3,200 frames.
+	VisualServer.render_loop_enabled = false
+	var baseline = get_node_count()
+	for attempt in range(100):
+		screens.change_screen(null)
+		game.new_game()
+		game.pause_game()
+		game.resume_game()
+		game.player.jump()
+		game.player.die()
+		for _frame in range(32):
+			yield(self, "idle_frame")
+		if is_instance_valid(game.player) or not get_nodes_in_group("circles").empty() or get_node_count() != baseline:
+			printerr("Cleanup failed on restart ", attempt + 1)
+			quit(1)
+			return
+	check(get_node_count() == baseline, "100 restarts leave the same number of live nodes")
 	print("Pulse checks: ", checks, ", failures: ", failures)
 	quit(1 if failures else 0)
