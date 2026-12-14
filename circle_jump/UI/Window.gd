@@ -15,6 +15,9 @@ func _ready():
 	root.render_target_clear_mode = Viewport.CLEAR_MODE_NEVER
 	get_tree().connect("screen_resized", self, "_fit_window")
 	_fit_window()
+	if OS.has_feature("FRT"):
+		# SDL must receive the fullscreen request after creating its window.
+		OS.window_fullscreen = true
 
 func _fit_window():
 	var root = get_viewport()

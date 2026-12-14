@@ -17,16 +17,27 @@ templates_hash=11609918871f773b5945285ab24bb516af332afa3d3185bf65e51bab81195d4ae
 download() {
     filename=$1
     checksum=$2
-    if ! printf '%s  %s\n' "$checksum" "$cache/$filename" | sha512sum -c --status; then
-        curl --fail --location --retry 3 "$assets/$filename" -o "$cache/$filename.tmp"
-        printf '%s  %s\n' "$checksum" "$cache/$filename.tmp" | sha512sum -c
+    origin=${3:-$assets}
+    verify=${4:-sha512sum}
+    if ! printf '%s  %s\n' "$checksum" "$cache/$filename" | "$verify" -c --status; then
+        curl --fail --location --retry 3 "$origin/$filename" -o "$cache/$filename.tmp"
+        printf '%s  %s\n' "$checksum" "$cache/$filename.tmp" | "$verify" -c
         mv -f "$cache/$filename.tmp" "$cache/$filename"
     fi
 }
 
+frt_release=3.6.2-1
 case "$target_arch" in
-    arm64) template=linux_x11_arm64_release ;;
-    armhf) template=linux_x11_arm32_release ;;
+    arm64)
+        template=linux_x11_arm64_release
+        frt_arch=arm64
+        frt_hash=0ee42d70da8e79608bb27ddc508ca0b89b83fcfd6ba27b980c8a5ca5436c4f8c
+        ;;
+    armhf)
+        template=linux_x11_arm32_release
+        frt_arch=arm32
+        frt_hash=87544e5c843e7d512be6aa4516f1b6fdcc15196d94e936f4fd90d11f84c807b8
+        ;;
     amd64) template=linux_x11_64_release ;;
     *) echo "Unsupported Circle Jump target: $target_arch" >&2; exit 1 ;;
 esac
@@ -77,20 +88,32 @@ if ! "$@" --path "$source_dir" --export-pack "Ubuntu Touch" "$pack" >"$log" 2>&1
     cat "$log" >&2
     exit 1
 fi
-unzip -p "$cache/$templates" "templates/$template" > "$build_dir/circle-jump.tmp"
-# The ARM32 template name alone does not specify the floating-point ABI.
-# Check the binary itself before installing it into an armhf Click.
-if [ "$target_arch" = armhf ]; then
-    elf=$(LC_ALL=C readelf -h -lW "$build_dir/circle-jump.tmp")
-    if ! printf '%s\n' "$elf" | grep -Eq 'Machine:[[:space:]]+ARM$' ||
-            ! printf '%s\n' "$elf" | grep -Eq 'Flags:.*hard-float ABI' ||
-            ! printf '%s\n' "$elf" | grep -Fq '[Requesting program interpreter: /lib/ld-linux-armhf.so.3]'; then
-        echo "Expected an ARM hard-float executable for armhf" >&2
+# The official Linux runner requires X11. FRT uses the same pack via
+# SDL2 and Wayland on ARM, where XWayland may only offer software GL.
+mkdir -p "$build_dir/bin"
+unzip -p "$cache/$templates" "templates/$template" > "$source_dir/circle-jump"
+if [ "$target_arch" != amd64 ]; then
+    frt="frt_${frt_release}_${frt_arch}_release.xz"
+    download "$frt" "$frt_hash" "https://github.com/efornara/frt/releases/download/$frt_release" sha256sum
+    xz -dc "$cache/$frt" > "$source_dir/circle-jump-wayland"
+fi
+for binary in "$source_dir"/circle-jump*; do
+    elf=$(LC_ALL=C readelf -h -lW "$binary")
+    case "$target_arch" in
+        armhf) machine=ARM; loader=/lib/ld-linux-armhf.so.3 ;;
+        arm64) machine=AArch64; loader=/lib/ld-linux-aarch64.so.1 ;;
+        amd64) machine='Advanced Micro Devices X86-64'; loader=/lib64/ld-linux-x86-64.so.2 ;;
+    esac
+    if ! printf '%s\n' "$elf" | grep -Eq "Machine:[[:space:]]+$machine$" ||
+            ! printf '%s\n' "$elf" | grep -Fq "[Requesting program interpreter: $loader]" ||
+            { [ "$target_arch" = armhf ] && ! printf '%s\n' "$elf" | grep -Eq 'Flags:.*hard-float ABI'; }; then
+        echo "Unexpected executable for $target_arch: $binary" >&2
         exit 1
     fi
-fi
-chmod 755 "$build_dir/circle-jump.tmp"
-mv -f "$build_dir/circle-jump.tmp" "$build_dir/circle-jump"
+done
+rm -f "$build_dir/bin/circle-jump-wayland"
+chmod 755 "$source_dir"/circle-jump*
+mv -f "$source_dir"/circle-jump* "$build_dir/bin/"
 mv -f "$pack" "$build_dir/circle_jump.pck"
 cp "$project_dir/click/start-circle-jump" "$build_dir/start-circle-jump"
 chmod 755 "$build_dir/start-circle-jump"

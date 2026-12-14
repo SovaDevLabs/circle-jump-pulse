@@ -5,4 +5,16 @@ if [ -n "${XDG_CACHE_HOME:-}" ]; then
     export MESA_SHADER_CACHE_DIR="$XDG_CACHE_HOME/circlejumppulse.sovadev"
 fi
 
-exec circle-jump --main-pack circle_jump.pck --fullscreen "$@"
+set -- --main-pack circle_jump.pck --fullscreen "$@"
+if [ -n "${WAYLAND_DISPLAY:-}" ] && [ "${PULSE_FORCE_X11:-0}" != 1 ] &&
+        command -v circle-jump-wayland >/dev/null 2>&1; then
+    # FRT receives SDL mouse events, including the primary touch contact.
+    status=0
+    SDL_VIDEODRIVER=wayland SDL_TOUCH_MOUSE_EVENTS=1 \
+        circle-jump-wayland "$@" || status=$?
+    case "$status" in
+        0|130|137|143) exit "$status" ;;
+    esac
+    echo "Circle Jump: Wayland exited with status $status, trying X11" >&2
+fi
+exec circle-jump "$@"
