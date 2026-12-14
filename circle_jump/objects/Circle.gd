@@ -81,6 +81,8 @@ func capture(target):
 	$AnimationPlayer.play("capture")
 	$Pivot.rotation = (jumper.position - position).angle()
 	orbit_start = $Pivot.rotation
+	# Input can arrive before the first physics tick, including on replay.
+	jumper.global_transform = orbit_position.global_transform
 	set_physics_process(true)
 
 func _draw():

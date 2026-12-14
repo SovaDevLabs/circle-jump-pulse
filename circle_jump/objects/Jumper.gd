@@ -40,7 +40,6 @@ func _on_Jumper_area_entered(area):
 	target = area
 	velocity = Vector2.ZERO
 	emit_signal("captured", area)
-	global_transform = area.orbit_position.global_transform
 	update()
 	if settings.enable_sound:
 		$Capture.play()
