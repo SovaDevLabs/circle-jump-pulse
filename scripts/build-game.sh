@@ -1,0 +1,68 @@
+#!/bin/sh
+set -eu
+
+project_dir=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
+build_dir=${1:-"${BUILD_DIR:?Set BUILD_DIR or pass an output directory}"}
+target_arch=${2:-"${ARCH:?Set ARCH or pass arm64 or amd64}"}
+mkdir -p "$build_dir"
+build_dir=$(CDPATH= cd -- "$build_dir" && pwd)
+cache=${CIRCLE_JUMP_GODOT_CACHE:-"$build_dir/godot-downloads"}
+mkdir -p "$cache"
+
+release=3.6.2-stable
+assets="https://github.com/godotengine/godot-builds/releases/download/$release"
+templates="Godot_v${release}_export_templates.tpz"
+templates_hash=11609918871f773b5945285ab24bb516af332afa3d3185bf65e51bab81195d4aec9fd235576771e4f08e5d8e4995ccce7f6f97162c56ad95171b661dd10aa08c
+
+download() {
+    filename=$1
+    checksum=$2
+    if ! printf '%s  %s\n' "$checksum" "$cache/$filename" | sha512sum -c --status; then
+        curl --fail --location --retry 3 "$assets/$filename" -o "$cache/$filename.tmp"
+        printf '%s  %s\n' "$checksum" "$cache/$filename.tmp" | sha512sum -c
+        mv -f "$cache/$filename.tmp" "$cache/$filename"
+    fi
+}
+
+case "$target_arch" in
+    arm64) template=linux_x11_arm64_release ;;
+    amd64) template=linux_x11_64_release ;;
+    *) echo "Unsupported Circle Jump target: $target_arch" >&2; exit 1 ;;
+esac
+
+case "$(uname -m)" in
+    x86_64)
+        editor="Godot_v${release}_linux_headless.64"
+        editor_hash=674dd18e89d4eaac62d83346776133abf987b6e85dad9b6842bd5f574d954c6f2774e9f527d4b763ba9f4765ee0c427b58dcadf96cd8da09ac8fae0ec08f3693
+        ;;
+    aarch64)
+        editor="Godot_v${release}_linux.arm64"
+        editor_hash=5c1bdeeb3b0fd024604e14046179b34b31b3629ae77f97f4fcad634c5aad2ce93366410238b1f571d21c6973fc19744e0babc36bf10c70492934e7928f819c18
+        ;;
+    *) echo "Run the package build inside the Linux Clickable SDK." >&2; exit 1 ;;
+esac
+
+download "$editor.zip" "$editor_hash"
+download "$templates" "$templates_hash"
+unzip -p "$cache/$editor.zip" "$editor" > "$build_dir/godot-editor"
+chmod 755 "$build_dir/godot-editor"
+
+# Use a private project copy so parallel builds never share import caches.
+source_dir="$build_dir/project"
+mkdir -p "$source_dir"
+cp "$project_dir/circle_jump/"*.gd "$project_dir/circle_jump/Main.tscn" \
+    "$project_dir/circle_jump/project.godot" "$project_dir/circle_jump/export_presets.cfg" \
+    "$project_dir/circle_jump/cj_icon_64.png" "$source_dir/"
+cp -R "$project_dir/circle_jump/assets" "$project_dir/circle_jump/objects" \
+    "$project_dir/circle_jump/UI" "$project_dir/circle_jump/admob-lib" "$source_dir/"
+
+if [ "$(uname -m)" = aarch64 ]; then
+    set -- xvfb-run -a "$build_dir/godot-editor" --no-window --audio-driver Dummy
+else
+    set -- "$build_dir/godot-editor"
+fi
+"$@" --path "$source_dir" --export-pack "Ubuntu Touch" "$build_dir/circle_jump.pck.tmp.pck"
+unzip -p "$cache/$templates" "templates/$template" > "$build_dir/circle-jump.tmp"
+chmod 755 "$build_dir/circle-jump.tmp"
+mv -f "$build_dir/circle-jump.tmp" "$build_dir/circle-jump"
+mv -f "$build_dir/circle_jump.pck.tmp.pck" "$build_dir/circle_jump.pck"

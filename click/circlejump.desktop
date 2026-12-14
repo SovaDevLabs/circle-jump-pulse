@@ -1,9 +1,10 @@
 [Desktop Entry]
 Name=Circle Jump
-Comment=An open source mobile game made with Godot.
-Exec=godot --main-pack circle_jump.pck
+Comment=Jump between rings and keep your streak alive
+Exec=./start-circle-jump
 Icon=icon.png
 Terminal=false
 Type=Application
 X-Ubuntu-Touch=true
+X-Ubuntu-XMir-Enable=true
 X-Ubuntu-Supported-Orientations=portrait

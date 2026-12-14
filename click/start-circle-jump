@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+
+if [ -n "${XDG_CACHE_HOME:-}" ]; then
+    export MESA_SHADER_CACHE_DIR="$XDG_CACHE_HOME/circlejump.abmyii"
+fi
+
+exec circle-jump --main-pack circle_jump.pck --fullscreen "$@"

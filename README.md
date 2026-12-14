@@ -2,8 +2,9 @@
 
 Find [upstream project here](https://github.com/kidscancode/circle_jump).
 
-`circle_jump.pck` was built using Godot v3.2.1.
-PCKs made using newer versions of Godot may fail to run.
+Use [Clickable 8.10 or later](https://clickable-ut.dev/) to build the Click package for Ubuntu Touch 24.04. The build downloads and verifies Godot 3.6.2 and generates the game pack from source.
 
-Use [Clickable Documentation](https://clickable-ut.dev/) to build the click
-package.
+```sh
+clickable build --arch arm64
+clickable build --arch amd64
+```

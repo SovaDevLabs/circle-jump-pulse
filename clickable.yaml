@@ -1,16 +1,25 @@
-clickable_minimum_required: 8.0.0
-framework: ubuntu-sdk-20.04
+clickable_minimum_required: 8.10.0
+framework: ubuntu-touch-24.04-1.x
 
 builder: custom
-build: echo 'Using prebuilt package "circle_jump.pck" at the root directory of this project.'
+build: '"${ROOT}/scripts/build-game.sh"'
+
+dependencies_host:
+- curl
+- unzip
+- xvfb
+- xauth
 
 install_bin:
-- /opt/godot/godot
-install_lib:
-- /opt/sdl/*so*
-
+- ${BUILD_DIR}/circle-jump
 install_root_data:
-- click/*
-- circle_jump.pck
+- click/manifest.json
+- click/circlejump.apparmor
+- click/circlejump.desktop
+- click/start-circle-jump
+- click/icon.png
+- click/licenses
+- circle_jump/LICENSE
+- ${BUILD_DIR}/circle_jump.pck
 
-kill: godot
+kill: circle-jump

@@ -1,7 +1,7 @@
 {
     "architecture": "@CLICK_ARCH@",
-    "description": "An open source mobile game made with Godot.",
-    "framework": "ubuntu-sdk-20.04",
+    "description": "A one-touch arcade game about jumping between rings.",
+    "framework": "@CLICK_FRAMEWORK@",
     "hooks": {
         "circlejump": {
             "apparmor": "circlejump.apparmor",
@@ -11,5 +11,5 @@
     "maintainer": "Abdurrahmaan Iqbal <abdurrahmaaniqbal@hotmail.com>",
     "name": "circlejump.abmyii",
     "title": "Circle Jump",
-    "version": "2.0.0"
+    "version": "2.1.0"
 }

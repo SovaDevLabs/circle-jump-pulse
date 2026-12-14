@@ -25,6 +25,8 @@ modules="org/godotengine/godot/GodotAdMob"
 [application]
 
 config/name="circle_jump"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="circlejump.abmyii"
 run/main_scene="res://Main.tscn"
 config/icon="res://cj_icon_64.png"
 config/quit_on_go_back=false

@@ -1,3 +1,6 @@
 /build/
 /.clickable/
 /circle_jump/.import
+/.godot-build-cache/
+/circle_jump/.mono/
+/circle_jump/export/
