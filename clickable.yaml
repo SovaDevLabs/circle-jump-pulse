@@ -9,6 +9,12 @@ dependencies_host:
 - unzip
 - xvfb
 - xauth
+- libgl1
+- libgl1-mesa-dri
+- libxcursor1
+- libxinerama1
+- libxi6
+- libxrandr2
 
 install_bin:
 - ${BUILD_DIR}/circle-jump

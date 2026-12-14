@@ -32,8 +32,8 @@ esac
 
 case "$(uname -m)" in
     x86_64)
-        editor="Godot_v${release}_linux_headless.64"
-        editor_hash=674dd18e89d4eaac62d83346776133abf987b6e85dad9b6842bd5f574d954c6f2774e9f527d4b763ba9f4765ee0c427b58dcadf96cd8da09ac8fae0ec08f3693
+        editor="Godot_v${release}_x11.64"
+        editor_hash=b131d94494ecc2c61ba1b266b17fc1f40e0707c5d38ce88fe017b67298caf7cb0cc87210dcd44c5c36b17fad45b8587285d4d9c74d985179b1b1041ea00d4022
         ;;
     aarch64)
         editor="Godot_v${release}_linux.arm64"
@@ -62,11 +62,10 @@ cp -R "$project_dir/circle_jump/assets" "$project_dir/circle_jump/objects" \
 # settings intact. Only the disposable project copy is modified.
 sed -i '/^path=/d' "$source_dir"/assets/audio/*.import
 
-if [ "$(uname -m)" = aarch64 ]; then
-    set -- xvfb-run -a "$build_dir/godot-editor" --no-window --audio-driver Dummy
-else
-    set -- "$build_dir/godot-editor"
-fi
+# Use the same GLES2 export path on both hosts. Godot 3.6.2's headless
+# editor reports invalid rendering handles while exporting these scenes.
+export LIBGL_ALWAYS_SOFTWARE=1
+set -- xvfb-run -a "$build_dir/godot-editor" --no-window --audio-driver Dummy
 # Godot 3 can return success on a broken export. Reject a missing pack
 # or a script/import error before it can replace the last working build.
 pack="$build_dir/circle_jump.pck.tmp.pck"

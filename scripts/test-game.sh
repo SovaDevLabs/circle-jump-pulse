@@ -9,10 +9,8 @@ export PULSE_TEST_HOME HOME="$PULSE_TEST_HOME" XDG_DATA_HOME="$PULSE_TEST_HOME/d
 export XDG_CACHE_HOME="$HOME/cache" XDG_CONFIG_HOME="$HOME/config"
 mkdir -p "$XDG_DATA_HOME" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME"
 
-set -- "$build_dir/godot-editor"
-if [ "$(uname -m)" = aarch64 ]; then
-    set -- xvfb-run -a -s '-screen 0 720x1280x24' "$@" --audio-driver Dummy
-fi
+export LIBGL_ALWAYS_SOFTWARE=1
+set -- xvfb-run -a -s '-screen 0 720x1280x24' "$build_dir/godot-editor" --audio-driver Dummy
 log="$HOME/test.log"
 if ! timeout 60 "$@" --resolution 480x854 --fixed-fps 60 \
         --main-pack "$build_dir/circle_jump.pck" --script "$project_dir/tests/regression.gd" >"$log" 2>&1; then
