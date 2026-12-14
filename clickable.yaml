@@ -8,7 +8,6 @@ dependencies_host:
 - binutils
 - curl
 - unzip
-- xz-utils
 - xvfb
 - xauth
 - libgl1
@@ -19,7 +18,7 @@ dependencies_host:
 - libxrandr2
 
 install_bin:
-- ${BUILD_DIR}/bin/circle-jump*
+- ${BUILD_DIR}/circle-jump
 install_root_data:
 - click/manifest.json
 - click/circlejump.apparmor
