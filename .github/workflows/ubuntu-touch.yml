@@ -35,6 +35,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Verify native launch and X11 fallback
+        run: tests/launcher.sh
       - name: Build Click and run click-review
         run: clickable build --arch "${{ matrix.arch }}"
       - name: Check the exported pack with the host Godot editor
