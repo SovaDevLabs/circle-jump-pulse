@@ -22,6 +22,8 @@ func run():
 		return
 	game = load("res://Main.tscn").instance()
 	get_root().add_child(game)
+	# Only this readback test needs an offscreen color texture.
+	get_root().render_direct_to_screen = false
 	for _frame in range(45):
 		yield(self, "idle_frame")
 	capture("menu")
