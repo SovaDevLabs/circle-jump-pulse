@@ -2,113 +2,105 @@ extends Area2D
 
 signal full_orbit
 
+enum Modes {STATIC, LIMITED}
+
+const ORBIT_SPEED = 4.0
+const MAX_ORBITS = 3
+
 onready var orbit_position = $Pivot/OrbitPosition
 onready var move_tween = $MoveTween
 
-enum MODES {STATIC, LIMITED}
-
-var radius = 120
-var rotation_speed = 4
-var mode = MODES.STATIC
-var move_range = 0
+var radius = 120.0
+var rotation_speed = ORBIT_SPEED
+var mode = Modes.STATIC
+var move_range = 0.0
 var move_speed = 2.0
-var num_orbits = 3
 var current_orbits = 0
-var orbit_start = null
+var orbit_start = 0.0
 var jumper = null
+var imploding = false
 
-func init(_position, level=1):
-	var _mode = settings.rand_weighted([10, level-1])
-	set_mode(_mode)
-	position = _position
-	var move_chance = clamp(level-10, 0, 9) / 10.0
+func init(at_position, level = 1):
+	position = at_position
+	mode = Modes.LIMITED if randf() < (level - 1.0) / (level + 9.0) else Modes.STATIC
+	var move_chance = clamp(level - 10, 0, 9) / 10.0
 	if randf() < move_chance:
-		move_range = max(25, 100 * rand_range(0.75, 1.25) * move_chance) * pow(-1, randi() % 2)
-		move_speed = max(2.5 - ceil(level/5) * 0.25, 0.75)
-	var small_chance = min(0.9, max(0, (level-10) / 20.0))
+		move_range = max(25.0, 100.0 * rand_range(0.75, 1.25) * move_chance)
+		move_range *= -1.0 if randi() % 2 == 0 else 1.0
+		move_speed = max(2.5 - ceil(level / 5.0) * 0.25, 0.75)
+	var small_chance = clamp((level - 10) / 20.0, 0.0, 0.9)
 	if randf() < small_chance:
-		radius = max(50, radius - level * rand_range(0.75, 1.25))
+		radius = max(50.0, radius - level * rand_range(0.75, 1.25))
 	$Sprite.material = $Sprite.material.duplicate()
 	$SpriteEffect.material = $Sprite.material
 	$CollisionShape2D.shape = $CollisionShape2D.shape.duplicate()
-	$CollisionShape2D.shape.radius = radius - 25
-	var img_size = $Sprite.texture.get_size().x / 2
-	$Sprite.scale = Vector2(1, 1) * radius / img_size
+	$CollisionShape2D.shape.radius = radius - 25.0
+	$Sprite.scale = Vector2.ONE * (radius * 2.0 / $Sprite.texture.get_width())
 	orbit_position.position.x = radius
-	rotation_speed *= pow(-1, randi() % 2)
+	rotation_speed = ORBIT_SPEED if randi() % 2 == 0 else -ORBIT_SPEED
+	var limited = mode == Modes.LIMITED
+	$Sprite.material.set_shader_param("color", settings.theme.circle_limited if limited else settings.theme.circle_static)
+	$Label.visible = limited
+	$Label.text = str(MAX_ORBITS)
+	set_physics_process(false)
 	set_tween()
 
-func set_mode(_mode):
-	mode = _mode
-	var color
-	match mode:
-		MODES.STATIC:
-			$Label.hide()
-			color = settings.theme["circle_static"]
-		MODES.LIMITED:
-			$Label.text = str(num_orbits)
-			$Label.show()
-			color = settings.theme["circle_limited"]
-	$Sprite.material.set_shader_param("color", color)
-			
-func _process(delta):
+func _physics_process(delta):
 	$Pivot.rotation += rotation_speed * delta
-	if jumper:
-		check_orbits()
-		update()
-
-func check_orbits():
-	if abs($Pivot.rotation - orbit_start) > 2 * PI:
+	var arc = $Pivot.rotation - orbit_start
+	if abs(arc) >= TAU:
 		current_orbits += 1
+		orbit_start += sign(arc) * TAU
 		emit_signal("full_orbit")
-		if mode == MODES.LIMITED:
+		if mode == Modes.LIMITED:
+			$Label.text = str(MAX_ORBITS - current_orbits)
+			if current_orbits >= MAX_ORBITS:
+				jumper.die()
+				return
 			if settings.enable_sound:
 				$Beep.play()
-			$Label.text = str(num_orbits - current_orbits)
-			if current_orbits >= num_orbits:
-				jumper.die()
-				jumper = null
-				implode()
-		orbit_start = $Pivot.rotation
-		
+	if mode == Modes.LIMITED:
+		update()
+
 func implode():
+	if imploding:
+		return
+	imploding = true
 	jumper = null
+	set_physics_process(false)
+	set_deferred("monitorable", false)
+	move_tween.stop_all()
+	update()
 	$AnimationPlayer.play("implode")
 	yield($AnimationPlayer, "animation_finished")
 	queue_free()
-	
+
 func capture(target):
 	current_orbits = 0
 	jumper = target
 	$AnimationPlayer.play("capture")
 	$Pivot.rotation = (jumper.position - position).angle()
 	orbit_start = $Pivot.rotation
-		
+	set_physics_process(true)
+
 func _draw():
-	if mode != MODES.LIMITED:
+	if mode != Modes.LIMITED or not is_instance_valid(jumper):
 		return
-	if jumper:
-		var r = ((radius * 0.5) / num_orbits) * (1 + current_orbits)
-		draw_circle_arc_poly(Vector2.ZERO, r, orbit_start + PI/2,
-							$Pivot.rotation + PI/2, settings.theme["circle_fill"])
-												
-func draw_circle_arc_poly(center, radius, angle_from, angle_to, color):
-	var nb_points = 32
-	var points_arc = PoolVector2Array()
-	points_arc.push_back(center)
-	var colors = PoolColorArray([color])
-	
-	for i in range(nb_points + 1):
-		var angle_point = angle_from + i * (angle_to - angle_from) / nb_points - PI/2
-		points_arc.push_back(center + Vector2(cos(angle_point), sin(angle_point)) * radius)
-	draw_polygon(points_arc, colors)
+	var angle = $Pivot.rotation - orbit_start
+	if abs(angle) < 0.01:
+		return
+	var fill_radius = radius * 0.5 * (current_orbits + 1.0) / MAX_ORBITS
+	var steps = max(2, int(ceil(abs(angle) / TAU * 24)))
+	var points = PoolVector2Array([Vector2.ZERO])
+	for step in range(steps + 1):
+		var direction = orbit_start + angle * step / steps
+		points.append(Vector2(cos(direction), sin(direction)) * fill_radius)
+	draw_colored_polygon(points, settings.theme.circle_fill)
 
-func set_tween(object=null, key=null):
-	if move_range == 0:
+func set_tween(_object = null, _key = null):
+	if move_range == 0.0 or imploding:
 		return
-	move_range *= -1
-	move_tween.interpolate_property(self, "position:x",
-				position.x, position.x + move_range,
-				move_speed, Tween.TRANS_QUAD, Tween.EASE_IN_OUT)
+	move_range *= -1.0
+	move_tween.interpolate_property(self, "position:x", position.x, position.x + move_range,
+			move_speed, Tween.TRANS_QUAD, Tween.EASE_IN_OUT)
 	move_tween.start()
-

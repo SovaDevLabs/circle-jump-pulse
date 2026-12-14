@@ -46,11 +46,9 @@ custom_styles/focus = SubResource( 1 )
 custom_styles/normal = SubResource( 2 )
 custom_fonts/normal_font = SubResource( 3 )
 bbcode_enabled = true
-bbcode_text = "[center][u]Circle Jump[/u]
+bbcode_text = "[center][b]Circle Jump[/b][/center]
 
-[img]res://assets/images/godot_logo.png[/img][/center]
-
-Circle Jump is an open source tutorial game made with the Godot Game Engine. You can find the tutorial and the game's source code here:
+An open-source arcade game by KidsCanCode. This edition continues the Ubuntu Touch port by Abdurrahmaan Iqbal and contributors.
 
 [url=https://github.com/kidscancode/circle_jump]Circle Jump Source[/url]
 
@@ -61,7 +59,7 @@ text = "Circle Jump
 
 
 
-Circle Jump is an open source tutorial game made with the Godot Game Engine. You can find the tutorial and the game's source code here:
+An open-source arcade game by KidsCanCode. This edition continues the Ubuntu Touch port by Abdurrahmaan Iqbal and contributors.
 
 Circle Jump Source
 

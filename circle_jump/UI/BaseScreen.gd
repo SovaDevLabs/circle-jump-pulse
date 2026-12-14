@@ -1,18 +1,22 @@
 extends CanvasLayer
 
 onready var tween = $Tween
+onready var content = $MarginContainer
+
+func _ready():
+	content.hide()
 
 func appear():
-	get_tree().call_group("buttons", "set_disabled", false)
-	tween.interpolate_property(self, "offset:x", 500, 0,
-						0.5, Tween.TRANS_BACK, Tween.EASE_IN_OUT)
-	tween.start()
-	
-func disappear():
-	get_tree().call_group("buttons", "set_disabled", true)
-	tween.interpolate_property(self, "offset:x", 0, 500,
-						0.5, Tween.TRANS_BACK, Tween.EASE_IN_OUT)
+	offset.x = 28
+	content.modulate.a = 0.0
+	content.show()
+	tween.interpolate_property(self, "offset:x", 28, 0,
+			0.19, Tween.TRANS_QUAD, Tween.EASE_OUT)
+	tween.interpolate_property(content, "modulate:a", 0.0, 1.0, 0.19)
 	tween.start()
 
+func disappear():
+	content.hide()
+
 func _on_TextEdit_meta_clicked(meta):
-	OS.shell_open(meta)
+	OS.shell_open(str(meta))

@@ -54,7 +54,7 @@ cp "$project_dir/circle_jump/"*.gd "$project_dir/circle_jump/Main.tscn" \
     "$project_dir/circle_jump/project.godot" "$project_dir/circle_jump/export_presets.cfg" \
     "$project_dir/circle_jump/cj_icon_64.png" "$source_dir/"
 cp -R "$project_dir/circle_jump/assets" "$project_dir/circle_jump/objects" \
-    "$project_dir/circle_jump/UI" "$project_dir/circle_jump/admob-lib" "$source_dir/"
+    "$project_dir/circle_jump/UI" "$source_dir/"
 
 if [ "$(uname -m)" = aarch64 ]; then
     set -- xvfb-run -a "$build_dir/godot-editor" --no-window --audio-driver Dummy

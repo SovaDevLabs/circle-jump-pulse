@@ -8,28 +8,16 @@
 
 config_version=4
 
-_global_script_classes=[ {
-"base": "Node",
-"class": "Admob",
-"language": "GDScript",
-"path": "res://admob-lib/admob.gd"
-} ]
-_global_script_class_icons={
-"Admob": "res://admob-lib/icon.png"
-}
-
-[android]
-
-modules="org/godotengine/godot/GodotAdMob"
-
 [application]
 
-config/name="circle_jump"
+config/name="Circle Jump"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="circlejump.abmyii"
 run/main_scene="res://Main.tscn"
 config/icon="res://cj_icon_64.png"
 config/quit_on_go_back=false
+boot_splash/show_image=false
+boot_splash/bg_color=Color( 0.07, 0.07, 0.15, 1 )
 
 [autoload]
 
@@ -47,10 +35,12 @@ window/size/height=854
 window/handheld/orientation="portrait"
 window/stretch/mode="2d"
 window/stretch/aspect="keep"
+window/size/test_width=420
+window/size/test_height=748
 
 [input_devices]
 
-pointing/emulate_touch_from_mouse=true
+pointing/emulate_mouse_from_touch=true
 
 [rendering]
 
