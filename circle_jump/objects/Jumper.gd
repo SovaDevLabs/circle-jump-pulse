@@ -6,8 +6,6 @@ signal died
 const JUMP_SPEED = 1500.0
 const TRAIL_LENGTH = 16
 const TRAIL_STEP = 6.0
-# Godot 3.x InputEvent::DEVICE_ID_TOUCH_MOUSE is not exposed to GDScript.
-const TOUCH_MOUSE_DEVICE = -1
 
 onready var trail = $Trail/Points
 var velocity = Vector2.ZERO
@@ -22,15 +20,16 @@ func _ready():
 	trail.gradient.set_color(0, trail_color)
 
 func _unhandled_input(event):
-	# The GUI gets the emulated mouse event first. Only the original
-	# touch retains its finger index, so use that for gameplay.
+	# XWayland touch IDs need not start at zero. Accept any press that
+	# reached the playfield. Detaching synchronously also ignores paired
+	# touch/mouse events and further taps while the ship is in flight.
 	if dead or not is_instance_valid(target) or get_tree().paused:
 		return
 	if event is InputEventScreenTouch:
-		if event.index != 0 or not event.pressed:
+		if not event.pressed:
 			return
 	elif event is InputEventMouseButton:
-		if event.device == TOUCH_MOUSE_DEVICE or event.button_index != BUTTON_LEFT or not event.pressed:
+		if event.button_index != BUTTON_LEFT or not event.pressed:
 			return
 	elif not event.is_action_pressed("ui_accept"):
 		return

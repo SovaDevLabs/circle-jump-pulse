@@ -71,11 +71,10 @@ func run():
 	check(player.transform.x.is_equal_approx(Vector2.UP), "first frame points up")
 	mouse(field, true, BUTTON_RIGHT)
 	mouse(field, false, BUTTON_RIGHT)
-	touch(field, true, 1)
-	touch(field, false, 1)
+	touch(field, false, 7)
 	key(KEY_SPACE, true, true)
 	key(KEY_SPACE, false)
-	check(player.target == first, "secondary input and key repeat are ignored")
+	check(player.target == first, "right clicks, releases and key repeat are ignored")
 
 	# Place the next ring directly above the starting ship. The first
 	# press must work before physics runs, even without mouse emulation.
@@ -83,15 +82,18 @@ func run():
 		if ring != first:
 			ring.position = first.position + Vector2.UP * 450
 	var raw = InputEventScreenTouch.new()
+	raw.index = 7
 	raw.pressed = true
 	raw.position = field
 	get_root().unhandled_input(raw)
-	check(player.target == null, "raw touch launches without a synthesized mouse event")
+	check(player.target == null, "nonzero raw touch ID launches without a synthesized mouse event")
 	var velocity = player.velocity
+	touch(field, true, 8)
+	touch(field, false, 8)
 	mouse(field, true)
 	mouse(field, false)
 	check(velocity.distance_to(Vector2.UP * player.JUMP_SPEED) < 0.001 and player.velocity == velocity,
-			"an extra click cannot relaunch a flying ship")
+			"overlapping touch and mouse events cannot relaunch a flying ship")
 	for _frame in range(40):
 		yield(self, "idle_frame")
 	check(game.score == 1 and game.bonus == 2 and get_nodes_in_group("circles").size() == 2,
@@ -147,8 +149,8 @@ func run():
 				key(KEY_SPACE, true)
 				key(KEY_SPACE, false)
 			"touch":
-				touch(field, true)
-				touch(field, false)
+				touch(field, true, 42)
+				touch(field, false, 42)
 		check(game.player.target == null and game.player.velocity.y < 0, method + " jumps on replay")
 		game.player.die()
 		for _frame in range(32):
