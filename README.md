@@ -19,9 +19,17 @@ The earlier single-commit upload is preserved in the [snapshot archive](https://
 
 Parts of the Pulse fork were developed with assistance from **ChatGPT Codex (GPT-6.2 Sol)**. Codex helped with Ubuntu Touch packaging, selected gameplay and UI changes, performance tuning, automated checks, emulator testing and the repository migration. The new launcher icon was made with OpenAI ImageGen. The original game and Ubuntu Touch port are credited above. The Ubuntu Touch port’s original Git commits and authorship are preserved in this repository.
 
-## 0.0.1-alpha.4 fixes startup on ARM
+## 0.0.1-alpha.5 fixes missed jumps
 
-If alpha.3 closes before the menu appears, update in [OpenStore](https://open-store.io/app/circlejumppulse.sovadev/). You can install over the existing app and keep your scores and settings. For manual installation, [download ARM64](https://github.com/SovaDevLabs/circle-jump-pulse/releases/download/v0.0.1-alpha.4/circlejumppulse.sovadev_0.0.1-alpha.4_arm64.click), [download ARMHF](https://github.com/SovaDevLabs/circle-jump-pulse/releases/download/v0.0.1-alpha.4/circlejumppulse.sovadev_0.0.1-alpha.4_armhf.click) or [see all packages](https://github.com/SovaDevLabs/circle-jump-pulse/releases/tag/v0.0.1-alpha.4).
+If the ship disappears and the game keeps waiting, update in [OpenStore](https://open-store.io/app/circlejumppulse.sovadev/) or [download the Click for your device](https://github.com/SovaDevLabs/circle-jump-pulse/releases/tag/v0.0.1-alpha.5). Your saved scores and settings carry over.
+
+On scaled displays, Godot could miss the signal that the ship had left the screen. The game now checks its position against the playfield edges on each physics tick during a jump. A miss shows the results or prompts for a name if the score qualifies. You can play again or return to the main menu.
+
+The regression test reproduced the hang in alpha.4 at 1080 × 2277. It now launches the ship in all four directions, checks the results and replay buttons, saves a qualifying score, and verifies that a lower score leaves a full leaderboard unchanged. The suite also runs through 100 restarts. GitHub Actions runs it at 480 × 854, 720 × 1600 and 1080 × 2277 for every package.
+
+[Changes since alpha.4](https://github.com/SovaDevLabs/circle-jump-pulse/compare/v0.0.1-alpha.4...v0.0.1-alpha.5) · [Test script](tests/regression.gd)
+
+## 0.0.1-alpha.4 fixed startup on ARM
 
 On an ARM64 phone running Ubuntu Touch 24.04-1.6, the native Wayland runtime in alpha.3 reported framebuffer and shader errors and crashed. The system stopped the app before the X11 fallback could open its window. Alpha.4 starts the official Godot 3.6.2 X11 runtime directly through Lomiri’s XWayland integration. The ARM packages are smaller because they ship a single runtime.
 
